@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pediatric Clinical Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --surface3: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --border: rgba(59,130,246,0.15);
+    --border2: rgba(255,255,255,0.06);
+    --glow: rgba(59,130,246,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .logo-sub {
+    font-size: 10px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .search-wrap {
+    flex: 1;
+    max-width: 400px;
+    position: relative;
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  #search {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 9px 14px 9px 36px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  #search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  #search::placeholder { color: var(--text-dim); }
+  .count-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 4px 10px;
+    flex-shrink: 0;
+  }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 64px);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    border-right: 1px solid var(--border2);
+    padding: 20px 0;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface3) transparent;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 4px; }
+
+  .sidebar-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 0 20px 12px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.15s ease;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 400;
+  }
+  .nav-item:hover {
+    background: var(--glow);
+    color: var(--text);
+    border-left-color: rgba(59,130,246,0.4);
+  }
+  .nav-item.active {
+    background: rgba(59,130,246,0.1);
+    color: #93c5fd;
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+  .nav-item.hidden { display: none; }
+  .nav-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    min-width: 18px;
+  }
+
+  /* Main content */
+  .main {
+    padding: 32px 40px;
+    max-width: 900px;
+  }
+
+  /* Welcome */
+  .welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    gap: 16px;
+  }
+  .welcome-icon { font-size: 56px; margin-bottom: 8px; }
+  .welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .welcome p {
+    color: var(--text-muted);
+    max-width: 480px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .welcome-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 8px;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Presentation card */
+  .presentation { display: none; animation: fadeIn 0.3s ease; }
+  .presentation.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .pres-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .pres-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .pres-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .pres-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+    letter-spacing: 0.5px;
+  }
+  .tag-blue { color: #93c5fd; border-color: rgba(59,130,246,0.3); background: rgba(59,130,246,0.08); }
+  .tag-green { color: #6ee7b7; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); }
+  .tag-amber { color: #fcd34d; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
+
+  /* Sections */
+  .section {
+    margin-bottom: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border2);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .section-header:hover { background: var(--surface3); }
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: rgba(59,130,246,0.15); }
+  .icon-green { background: rgba(16,185,129,0.15); }
+  .icon-amber { background: rgba(245,158,11,0.15); }
+  .icon-cyan { background: rgba(6,182,212,0.15); }
+  .icon-red { background: rgba(239,68,68,0.15); }
+
+  .section-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    flex: 1;
+  }
+  .section-subtitle {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+  .chevron {
+    color: var(--text-dim);
+    transition: transform 0.2s;
+    font-size: 12px;
+  }
+  .section.collapsed .chevron { transform: rotate(-90deg); }
+  .section.collapsed .section-body { display: none; }
+
+  .section-body { padding: 20px; }
+
+  /* History Grid */
+  .history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 700px) { .history-grid { grid-template-columns: 1fr; } }
+
+  .hist-card {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .hist-card-title {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hist-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hist-list li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .hist-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Key questions */
+  .q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .q-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--surface2);
+    border-radius: 10px;
+    border: 1px solid var(--border2);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .q-item:hover {
+    border-color: rgba(59,130,246,0.25);
+    background: var(--surface3);
+  }
+  .q-bullet {
+    width: 22px;
+    height: 22px;
+    background: rgba(59,130,246,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-text {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .q-rationale {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  /* Differentials */
+  .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .diff-card {
+    background: var(--surface2);
+    border-radius: 12px;
+    border: 1px solid var(--border2);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .diff-card:hover {
+    border-color: rgba(59,130,246,0.3);
+    transform: translateY(-1px);
+  }
+  .diff-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .diff-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 24px;
+  }
+  .diff-rank.r1 { color: #fbbf24; }
+  .diff-rank.r2 { color: #94a3b8; }
+  .diff-rank.r3 { color: #cd7c2f; }
+  .diff-name {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--text);
+    flex: 1;
+  }
+  .diff-urgency {
+    font-size: 10.5px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .urgency-high { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+  .urgency-med { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+  .urgency-low { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+
+  .diff-body {
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 700px) { .diff-body { grid-template-columns: 1fr; } }
+  .diff-col-title {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .diff-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .diff-col ul li {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding-left: 12px;
+    position: relative;
+  }
+  .diff-col ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 900;
+  }
+
+  /* Red flags */
+  .red-flags {
+    background: rgba(239,68,68,0.07);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .red-flag-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: #fca5a5;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .red-flag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  @media (max-width: 600px) { .red-flag-grid { grid-template-columns: 1fr; } }
+  .red-flag-item {
+    font-size: 13px;
+    color: #fca5a5;
+    padding-left: 16px;
+    position: relative;
+  }
+  .red-flag-item::before {
+    content: '!';
+    position: absolute;
+    left: 0;
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* Source badge */
+  .sources {
+    margin-top: 28px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .source-label {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .source-badge {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--surface3);
+    border: 1px solid var(--border2);
+    color: var(--text-muted);
+  }
+
+  /* Scrollbar main */
+  .main::-webkit-scrollbar { width: 6px; }
+  .main::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 4px; }
+
+  /* No results */
+  .no-results {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+  .no-results.visible { display: block; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">🩺</div>
+    <div>
+      <div class="logo-text">PediRef</div>
+      <div class="logo-sub">Pediatric Clinical Reference</div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search" placeholder="Search presentations…" autocomplete="off">
+  </div>
+  <div class="count-badge" id="countBadge">23 presentations</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-title">Presentations</div>
+    <div id="navList"></div>
+    <div class="no-results" id="noResults">No match found</div>
+  </nav>
+  <main class="main" id="mainContent">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">📋</div>
+      <h1>Pediatric Clinical<br>History Guide</h1>
+      <p>Select a presentation from the sidebar to view full history-taking framework, key clinical questions, and the top 3 differentials — sourced from Nelson's Essentials, UpToDate, and AMBOSS.</p>
+      <div class="welcome-stats">
+        <div class="stat"><div class="stat-num">23</div><div class="stat-label">Presentations</div></div>
+        <div class="stat"><div class="stat-num">69</div><div class="stat-label">Differentials</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Sources</div></div>
+      </div>
+    </div>
+    <div id="cards"></div>
+  </main>
+</div>
+
+<script>
+const DATA = [
+  {
+    id: 1,
+    title: "Abdominal Pain",
+    tags: ["GI", "Common", "Variable Urgency"],
+    history: {
+      "Chief Complaint": [
+        "Onset: sudden vs. gradual",
+        "Location: periumbilical, RLQ, LLQ, epigastric, diffuse",
+        "Character: crampy, colicky, constant, burning",
+        "Severity: scale 1–10, effect on activity/sleep",
+        "Radiation: to back, shoulder, groin",
+        "Duration and frequency of episodes",
+        "Progression: improving, worsening, static"
+      ],
+      "Associated Symptoms": [
+        "Nausea / vomiting (bilious?)",
+        "Diarrhea or constipation",
+        "Fever, chills",
+        "Blood in stool (hematochezia / melena)",
+        "Dysuria, frequency (UTI overlap)",
+        "Jaundice or dark urine",
+        "Weight loss, anorexia"
+      ],
+      "Past Medical & Family Hx": [
+        "Prior episodes / hospitalizations",
+        "IBD, celiac, peptic ulcer disease in family",
+        "Sickle cell disease",
+        "Previous abdominal surgery",
+        "Last menstrual period (adolescent girls)",
+        "Dietary changes / food intolerances"
+      ],
+      "Aggravating / Relieving Factors": [
+        "Relation to meals (better or worse)",
+        "Effect of defecation",
+        "Effect of position / movement",
+        "Medications: NSAIDs, steroids",
+        "Stress or psychosocial triggers"
+      ]
+    },
+    questions: [
+      { q: "Can you point with one finger to where it hurts most?", r: "Localisation guides differential; RLQ → appendicitis, epigastric → GERD/peptic" },
+      { q: "Does the pain wake you from sleep?", r: "Organic pain typically disrupts sleep; functional pain rarely does (Rome IV criterion)" },
+      { q: "Is there any blood or mucus in the stool?", r: "Suggests IBD, infectious colitis, or intussusception" },
+      { q: "Did the pain start around the belly button then move to the right lower side?", r: "Classic migration of acute appendicitis (visceral to somatic)" },
+      { q: "Any vomiting before or after the pain?", r: "Vomiting before pain → gastroenteritis; after pain → more likely surgical (appendicitis)" },
+      { q: "Any recent travel or sick contacts?", r: "Infectious gastroenteritis or parasitic infection" },
+      { q: "For girls: any chance of pregnancy or pelvic pain?", r: "Ectopic pregnancy, ovarian torsion must be excluded in adolescents" },
+      { q: "Any urinary symptoms or back pain?", r: "Renal colic / pyelonephritis can present as abdominal pain" }
+    ],
+    differentials: [
+      {
+        name: "Acute Appendicitis",
+        urgency: "HIGH",
+        features: ["Periumbilical pain migrating to RLQ", "Nausea/vomiting after pain onset", "Low-grade fever, anorexia"],
+        workup: ["CBC (leukocytosis)", "CRP elevated", "Ultrasound abdomen (first-line in peds)", "CT if US equivocal"],
+        distinguishing: ["Rebound tenderness (Blumberg sign)", "Rovsing's / Psoas sign", "Alvarado score ≥7 high-risk"]
+      },
+      {
+        name: "Functional Abdominal Pain / IBS",
+        urgency: "LOW",
+        features: ["Recurrent pain ≥4 weeks", "Pain unrelated to organic cause", "Often periumbilical, age 4–18"],
+        workup: ["Diagnosis of exclusion", "Stool studies if atypical", "Trial of dietary modification"],
+        distinguishing: ["No nocturnal awakening", "Stress correlation", "Normal growth parameters", "Rome IV criteria"]
+      },
+      {
+        name: "Mesenteric Lymphadenitis",
+        urgency: "LOW",
+        features: ["Recent URTI", "RLQ or diffuse pain", "Lymphadenopathy on imaging"],
+        workup: ["Ultrasound: enlarged mesenteric nodes", "CBC: lymphocytosis", "Monospot if EBV suspected"],
+        distinguishing: ["Fever prominent", "Less anorexia than appendicitis", "Pain often migratory"]
+      }
+    ],
+    redFlags: ["Bilious vomiting", "Bloody stool", "Rigid abdomen / guarding", "Pain awakening from sleep", "Significant weight loss", "Jaundice", "Hemodynamic instability", "RLQ pain with rebound"]
+  },
+  {
+    id: 2,
+    title: "Fever",
+    tags: ["Infectious", "Very Common", "Variable Urgency"],
+    history: {
+      "Fever Characteristics": [
+        "Measured temperature and method used",
+        "Duration of fever (days)",
+        "Pattern: continuous, intermittent, remittent",
+        "Response to antipyretics (complete vs partial)",
+        "Maximum temperature recorded",
+        "Time of day fever peaks"
+      ],
+      "Associated Symptoms": [
+        "Cough, rhinorrhea, sore throat",
+        "Ear pain, pulling ears",
+        "Rash (timing in relation to fever)",
+        "Vomiting, diarrhea",
+        "Headache, neck stiffness, photophobia",
+        "Dysuria, frequency",
+        "Limb pain, joint swelling"
+      ],
+      "Exposures & History": [
+        "Sick contacts (family, school, daycare)",
+        "Recent travel (malaria endemic areas)",
+        "Vaccination status (especially MMR, Hib)",
+        "Animal / tick exposure",
+        "Recent procedures / hospitalizations",
+        "Age: neonates <28 days require sepsis workup"
+      ],
+      "Past Medical History": [
+        "Previous fever episodes, how resolved",
+        "Immunodeficiency or immunosuppressive therapy",
+        "Asplenia / sickle cell disease",
+        "Congenital heart disease",
+        "Recurrent fever syndromes (PFAPA)"
+      ]
+    },
+    questions: [
+      { q: "How did you measure the temperature and what was the reading?", r: "Rectal is gold standard in <3y; axillary/tympanic less reliable" },
+      { q: "How long has the fever been present?", r: "Fever >7 days without source = fever of unknown origin workup needed" },
+      { q: "Did the fever come down completely with Panadol/Brufen?", r: "Complete defervescence suggests viral; partial response may suggest bacterial" },
+      { q: "Is there any rash, and did it appear before or after the fever?", r: "Rash after 3–5 days of fever → Roseola; concurrent rash → viral exanthem / KD" },
+      { q: "Any neck stiffness, severe headache, or light sensitivity?", r: "Meningeal signs are red flags for bacterial meningitis" },
+      { q: "Any recent travel outside the country?", r: "Malaria, typhoid, dengue must be excluded" },
+      { q: "Is the child vaccinated, and are vaccines up to date?", r: "Unvaccinated children at risk for Hib meningitis, pneumococcal disease" },
+      { q: "Is the child eating and drinking, and how many wet diapers/urine today?", r: "Assesses hydration status, helps gauge severity" }
+    ],
+    differentials: [
+      {
+        name: "Viral Upper Respiratory Tract Infection",
+        urgency: "LOW",
+        features: ["Rhinorrhea, cough, sore throat", "Low-grade to moderate fever", "Self-limiting course 5–7 days"],
+        workup: ["Clinical diagnosis", "Rapid strep if throat symptoms", "No routine labs needed"],
+        distinguishing: ["Gradual onset", "Runny nose prominent", "No toxicity", "Responds to antipyretics"]
+      },
+      {
+        name: "Urinary Tract Infection",
+        urgency: "MED",
+        features: ["Infants: non-specific fever no focus", "Older children: dysuria, frequency", "Flank pain / vomiting in pyelonephritis"],
+        workup: ["Urinalysis + urine culture (catheter <2y)", "CBC, CRP", "Renal ultrasound after first febrile UTI"],
+        distinguishing: ["Most common occult bacterial source in <3y febrile girl", "Leukocyte esterase / nitrites on UA"]
+      },
+      {
+        name: "Kawasaki Disease",
+        urgency: "HIGH",
+        features: ["Fever ≥5 days", "Bilateral conjunctival injection (non-purulent)", "Rash, cracked lips, strawberry tongue", "Cervical lymphadenopathy, hand/foot swelling"],
+        workup: ["CBC: thrombocytosis after day 7", "ESR/CRP elevated", "Echo for coronary artery aneurysms", "Urinalysis: sterile pyuria"],
+        distinguishing: ["Fever unresponsive to antibiotics", "Classic 5 criteria (4 needed + fever ≥5d)", "Peak age 6m–5y"]
+      }
+    ],
+    redFlags: ["Age <3 months with T ≥38°C", "Petechial / purpuric rash with fever", "Neck stiffness / bulging fontanelle", "Fever >5 days (KD workup)", "Toxic-appearing child", "Immunocompromised patient", "No identifiable focus after thorough exam"]
+  },
+  {
+    id: 3,
+    title: "Vomiting",
+    tags: ["GI", "Common", "Variable Urgency"],
+    history: {
+      "Vomiting Characteristics": [
+        "Onset: acute vs. chronic (>2 weeks)",
+        "Frequency: number of episodes per day",
+        "Content: food, bile (green), blood (hematemesis), feculent",
+        "Force: projectile vs. effortless / regurgitation",
+        "Relationship to meals: immediately after, 1–2h later",
+        "Relationship to position (GER: supine worse)"
+      ],
+      "Associated Symptoms": [
+        "Abdominal pain (before or after vomiting?)",
+        "Fever, diarrhea (gastroenteritis)",
+        "Headache / visual changes (increased ICP)",
+        "Weight loss, failure to thrive",
+        "Signs of dehydration: dry mouth, no tears",
+        "Jaundice (hepatic cause)",
+        "Constipation"
+      ],
+      "Age-Specific History": [
+        "Neonate: feeding method (breast vs. formula), formula changes",
+        "Infant <3m: projectile vomiting after feeds → pyloric stenosis",
+        "Infant: bile-stained → malrotation emergency",
+        "Toddler: accidental ingestion / poisoning?",
+        "Adolescent: eating disorders, pregnancy"
+      ],
+      "Past Medical & Family History": [
+        "Previous episodes, hospitalizations",
+        "Metabolic disease, inborn errors",
+        "Cyclic vomiting syndrome (family history of migraines)",
+        "Recent travel or new foods",
+        "Medications: antibiotics, chemotherapy"
+      ]
+    },
+    questions: [
+      { q: "Is the vomit green or yellow in colour?", r: "Bilious vomiting = obstruction distal to ampulla of Vater until proven otherwise — EMERGENCY" },
+      { q: "Is the vomiting forceful / projectile after every feed?", r: "Hallmark of hypertrophic pyloric stenosis in 2–8 week old infant" },
+      { q: "Is there any blood in the vomit?", r: "Hematemesis → esophagitis, Mallory-Weiss, peptic ulcer, varices" },
+      { q: "Does the baby seem hungry and want to feed right after vomiting?", r: "'Hungry vomiter' is classic for pyloric stenosis (non-bilious, hungry infant)" },
+      { q: "Any headache, neck stiffness, or changes in vision?", r: "Morning headache with vomiting suggests raised ICP / brain tumour" },
+      { q: "Any recent medication, toxin, or travel exposure?", r: "Rule out poisoning, gastroenteritis, medication side-effects" },
+      { q: "How many wet nappies / urinations today?", r: "Assesses dehydration severity — critical for management" },
+      { q: "Is there a pattern (every few weeks), or does child have a history of migraines in family?", r: "Cyclic vomiting syndrome associated with migraine family history" }
+    ],
+    differentials: [
+      {
+        name: "Gastroenteritis (Viral)",
+        urgency: "LOW",
+        features: ["Acute onset, vomiting + diarrhea", "Associated fever", "Sick contacts", "Self-limiting 3–7 days"],
+        workup: ["Clinical diagnosis", "Stool culture if bloody/prolonged", "BMP if moderate-severe dehydration"],
+        distinguishing: ["Diarrhea accompanies vomiting", "Viral prodrome", "Rotavirus (unvacc.) vs. Norovirus"]
+      },
+      {
+        name: "Hypertrophic Pyloric Stenosis",
+        urgency: "HIGH",
+        features: ["Age 2–8 weeks", "Projectile non-bilious vomiting after feeds", "Hungry infant, weight loss", "Palpable 'olive' RUQ"],
+        workup: ["Ultrasound: pyloric muscle thickness >4mm, length >16mm", "Electrolytes: hypochloremic hypokalemic metabolic alkalosis"],
+        distinguishing: ["Non-bilious projectile", "First-born male predominance", "Metabolic alkalosis on labs"]
+      },
+      {
+        name: "Gastroesophageal Reflux Disease",
+        urgency: "LOW",
+        features: ["Regurgitation / effortless vomiting", "Age 0–12 months (physiologic vs. GERD)", "Back arching, irritability, poor weight gain"],
+        workup: ["Clinical diagnosis", "pH-impedance study if refractory", "Upper GI if atypical"],
+        distinguishing: ["Effortless, non-bilious, postprandial", "Worse supine / after feeds", "Sandifer syndrome if severe"]
+      }
+    ],
+    redFlags: ["Bilious vomiting (any age)", "Blood in vomit", "Projectile vomiting in young infant", "Signs of severe dehydration", "Altered consciousness", "Severe abdominal pain / distension", "Head injury preceding vomiting", "Morning vomiting with headache"]
+  },
+  {
+    id: 4,
+    title: "Diarrhea",
+    tags: ["GI", "Very Common", "Variable Urgency"],
+    history: {
+      "Stool Characteristics": [
+        "Frequency: number of stools per day",
+        "Consistency: watery, mushy, bloody, mucoid",
+        "Colour: yellow, green, red (blood), pale (malabsorption)",
+        "Blood: frank blood vs. streaks vs. melena",
+        "Volume: large vs. small volume stools",
+        "Odour: foul-smelling (fat malabsorption)"
+      ],
+      "Associated Symptoms": [
+        "Vomiting, fever",
+        "Abdominal cramps, tenesmus",
+        "Weight loss, failure to thrive",
+        "Perianal erythema / excoriation",
+        "Signs of dehydration",
+        "Rash, joint pain (IBD extra-intestinal)"
+      ],
+      "Exposures & History": [
+        "Food history: new foods, daycare, restaurant",
+        "Travel history",
+        "Sick contacts",
+        "Antibiotic use (C. difficile risk)",
+        "Water source: well vs. municipal",
+        "Animal contact (Salmonella, Cryptosporidium)"
+      ],
+      "Dietary & Medical History": [
+        "Breastfed vs. formula fed",
+        "Recent dietary changes or weaning",
+        "Family history of IBD, celiac, cystic fibrosis",
+        "Previous similar episodes",
+        "Failure to thrive since birth (congenital malabsorption)"
+      ]
+    },
+    questions: [
+      { q: "How many stools per day, and what do they look like?", r: "Frequency and character establish severity and aetiology" },
+      { q: "Is there blood or mucus in the stool?", r: "Bloody diarrhea → bacterial colitis (Salmonella, Shigella, EHEC), IBD" },
+      { q: "Did anyone else in family/daycare have similar symptoms?", r: "Outbreak pattern suggests infectious etiology" },
+      { q: "Any recent antibiotic use?", r: "C. difficile colitis risk post-antibiotics (especially ampicillin, clindamycin)" },
+      { q: "Any recent travel or unusual food intake?", r: "Travel diarrhea: E. coli (ETEC), Giardia, Campylobacter" },
+      { q: "How many wet diapers / urinations today, and is the child crying with tears?", r: "Dehydration assessment — critical for management decision" },
+      { q: "Has the child had weight loss or poor growth?", r: "Chronic diarrhea with FTT → celiac, IBD, CF, protein-losing enteropathy" },
+      { q: "Does the stool appear oily, bulky, or difficult to flush?", r: "Steatorrhea suggests fat malabsorption: CF, celiac, cholestasis" }
+    ],
+    differentials: [
+      {
+        name: "Acute Viral Gastroenteritis",
+        urgency: "LOW",
+        features: ["Watery diarrhea + vomiting", "Fever, self-limiting", "Rotavirus (winter, <2y), Norovirus (all ages)"],
+        workup: ["Clinical", "Rotavirus antigen test if needed", "Electrolytes if moderate dehydration"],
+        distinguishing: ["No blood in stool", "Short incubation (1–3 days)", "Community outbreak common"]
+      },
+      {
+        name: "Bacterial Gastroenteritis",
+        urgency: "MED",
+        features: ["Bloody / mucoid diarrhea", "High fever, systemic illness", "Cramping, tenesmus"],
+        workup: ["Stool culture (Salmonella, Shigella, Campylobacter, EHEC)", "CBC, CRP", "Renal panel (HUS if EHEC)"],
+        distinguishing: ["Blood in stool", "Higher fever than viral", "EHEC: bloody diarrhea without fever — HUS risk"]
+      },
+      {
+        name: "Celiac Disease",
+        urgency: "LOW",
+        features: ["Chronic diarrhea, steatorrhea", "Failure to thrive, abdominal distension", "After gluten introduction (6–24m)"],
+        workup: ["Anti-tTG IgA antibody + total IgA", "Duodenal biopsy for confirmation", "HLA-DQ2/DQ8 typing"],
+        distinguishing: ["Chronic course", "Pale bulky stools", "Irritability, anaemia", "Family history of celiac"]
+      }
+    ],
+    redFlags: ["Bloody diarrhea with high fever", "Signs of severe dehydration (sunken eyes, no tears, decreased output)", "HUS triad: hemolytic anaemia + thrombocytopenia + acute kidney injury", "Bilious vomiting + diarrhea (obstruction)", "Immunocompromised child", "Systemic toxicity", "Weight loss >5–10%"]
+  },
+  {
+    id: 5,
+    title: "Cough",
+    tags: ["Respiratory", "Very Common", "Usually Benign"],
+    history: {
+      "Cough Characteristics": [
+        "Onset: acute (<3 weeks) vs. subacute vs. chronic (>8 weeks)",
+        "Character: dry/non-productive, wet/productive, barking, whooping, honking",
+        "Timing: day vs. night, on waking, with feeds",
+        "Triggers: exercise, cold air, allergens, feeds",
+        "Severity: effect on sleep, feeding, play",
+        "Progression: improving or worsening"
+      ],
+      "Associated Symptoms": [
+        "Fever, rhinorrhea, sore throat (viral URI)",
+        "Wheeze or difficulty breathing",
+        "Stridor (upper airway)",
+        "Vomiting / posttussive vomiting",
+        "Cyanosis during cough paroxysms",
+        "Weight loss, night sweats (TB)",
+        "Heartburn, regurgitation (GER-related cough)"
+      ],
+      "Exposures & Risk Factors": [
+        "Sick contacts, daycare attendance",
+        "TB contact or travel to endemic area",
+        "Passive smoke / environmental allergens",
+        "Immunization: pertussis vaccine status",
+        "Possible foreign body aspiration episode",
+        "Family history of asthma / atopy"
+      ],
+      "Past Medical History": [
+        "Previous episodes, response to bronchodilators",
+        "Diagnosed asthma or allergic rhinitis",
+        "Recurrent pneumonias (immunodeficiency, CF)",
+        "GERD, tracheoesophageal fistula history",
+        "Cardiac disease (pulmonary edema)"
+      ]
+    },
+    questions: [
+      { q: "What does the cough sound like — barking, whooping, wet, or honking?", r: "Barking=croup; whooping/paroxysmal=pertussis; wet=bronchiectasis/CF; honking=habit cough" },
+      { q: "Is there any wheeze or difficulty breathing between cough episodes?", r: "Points to asthma or bronchiolitis" },
+      { q: "Did the cough start suddenly after a choking episode?", r: "Foreign body aspiration must be excluded — persistent unilateral wheeze/cough" },
+      { q: "Does the cough worsen at night or with exercise?", r: "Nocturnal/exercise cough is classic for asthma; night cough also GERD, post-nasal drip" },
+      { q: "Is there a whoop or post-cough vomiting in paroxysms?", r: "Characteristic of pertussis (Bordetella) — paroxysms + inspiratory whoop + posttussive vomiting" },
+      { q: "Has the child been in contact with anyone with prolonged cough or TB?", r: "Tuberculosis must be considered especially in high-prevalence areas" },
+      { q: "Does the child have eczema or hay fever?", r: "Atopic triad (eczema + rhinitis + asthma): strong asthma predictor" },
+      { q: "Does cough disappear when asleep (honking type)?", r: "Disappears in sleep = habit/psychogenic cough" }
+    ],
+    differentials: [
+      {
+        name: "Asthma",
+        urgency: "MED",
+        features: ["Recurrent wheeze, cough, shortness of breath", "Nocturnal and exercise-induced symptoms", "Triggers: viral URIs, allergens, cold"],
+        workup: ["Spirometry (>5y): FEV1/FVC ratio, reversibility", "Peak flow monitoring", "Allergy testing", "CXR if atypical"],
+        distinguishing: ["Responds to bronchodilators", "Atopic history", "Family history of asthma", "Hyperinflation on CXR"]
+      },
+      {
+        name: "Pertussis (Whooping Cough)",
+        urgency: "HIGH",
+        features: ["Paroxysmal cough spasms", "Inspiratory whoop", "Posttussive vomiting", "Catarrhal phase 1–2 weeks"],
+        workup: ["Nasopharyngeal PCR (gold standard)", "CBC: marked lymphocytosis", "Culture NP swab"],
+        distinguishing: ["No fever during paroxysmal phase", "Severe in infants <6m (apnoea, cyanosis)", "Incomplete/no pertussis vaccination"]
+      },
+      {
+        name: "Viral URI / Post-infectious Cough",
+        urgency: "LOW",
+        features: ["Acute onset with runny nose", "Mild-moderate cough", "Self-limiting 2–3 weeks"],
+        workup: ["Clinical diagnosis", "CXR only if complications suspected"],
+        distinguishing: ["Rhinorrhea, sore throat preceding cough", "No wheeze", "No paroxysms", "Community epidemic"]
+      }
+    ],
+    redFlags: ["Stridor with cough (croup / epiglottitis)", "Cyanosis during paroxysms", "Apnoea (especially infants)", "Haemoptysis", "Failure to thrive with chronic cough (CF / bronchiectasis)", "Suspected foreign body aspiration", "Unilateral persistent wheeze", "Night sweats + weight loss (TB)"]
+  },
+  {
+    id: 6,
+    title: "Seizures",
+    tags: ["Neurology", "High Priority", "Urgent Evaluation"],
+    history: {
+      "Seizure Description": [
+        "Eyewitness account of the event (video if possible)",
+        "Onset: focal (one body part) vs. generalised",
+        "Semiology: tonic, clonic, tonic-clonic, absence, atonic",
+        "Duration of seizure and postictal state",
+        "Loss of consciousness or awareness",
+        "Eye deviation or gaze (which direction)",
+        "Bowel / bladder incontinence"
+      ],
+      "Pre- and Post-ictal": [
+        "Aura: unusual smell, visual changes, fear",
+        "Postictal confusion, sleepiness, weakness (Todd's palsy)",
+        "Time to return to baseline",
+        "Any focal deficit after episode"
+      ],
+      "Associated Factors": [
+        "Fever at time of seizure (febrile vs. afebrile)",
+        "Recent head trauma",
+        "Viral illness / meningeal symptoms",
+        "Hypoglycaemia (diabetic, prolonged fasting)",
+        "Electrolyte imbalance",
+        "Medication / toxin ingestion"
+      ],
+      "Past Medical & Family History": [
+        "Previous seizures (first episode vs. recurrent)",
+        "Epilepsy diagnosis and current AEDs",
+        "Family history of epilepsy or febrile seizures",
+        "Developmental delay / regression",
+        "Birth history: perinatal asphyxia, prematurity",
+        "Vaccination: ADEM post-vaccine"
+      ]
+    },
+    questions: [
+      { q: "Can you describe exactly what happened from beginning to end (eyewitness)?", r: "Semiology is the most important diagnostic information — distinguish from syncope/breath-holding" },
+      { q: "Was there a fever, and when did it start relative to the seizure?", r: "Febrile seizure (most common in 6m–5y) vs. CNS infection causing fever + seizure" },
+      { q: "How long did the seizure last?", r: "Duration >5 min = status epilepticus risk; affects acute management" },
+      { q: "Was the child completely back to normal afterwards, and how long did it take?", r: "Prolonged postictal state or focal deficit → Todd's palsy or structural pathology" },
+      { q: "Was there any head injury recently?", r: "Post-traumatic seizure / intracranial haemorrhage" },
+      { q: "Any unusual movements, staring spells, or episodes of zoning out before?", r: "May reveal prior undiagnosed absence or myoclonic seizures" },
+      { q: "Is the child on any medications, or could they have ingested anything?", r: "Medication toxicity / accidental poisoning (tricyclics, isoniazid, local anaesthetics)" },
+      { q: "Any developmental regression, learning difficulties, or behaviour changes?", r: "Suggests epileptic encephalopathy or underlying structural/metabolic cause" }
+    ],
+    differentials: [
+      {
+        name: "Febrile Seizure",
+        urgency: "MED",
+        features: ["Age 6 months – 5 years", "Generalised tonic-clonic", "Short duration (<15 min, simple)", "With fever, rapid return to normal"],
+        workup: ["Clinical diagnosis for simple febrile seizure", "LP if meningeal signs or <12m / <18m unimmunised", "EEG not routinely needed for simple type"],
+        distinguishing: ["Simple: single, <15min, generalised, full recovery", "Complex: >15min / focal / recurs within 24h"]
+      },
+      {
+        name: "Epilepsy (First Unprovoked Seizure)",
+        urgency: "MED",
+        features: ["Afebrile", "May be focal or generalised", "Postictal state common", "Recurrence risk determines treatment"],
+        workup: ["EEG (within 24–48h if possible)", "MRI brain (especially if focal)", "Metabolic panel", "Genetics if suspected syndrome"],
+        distinguishing: ["No fever, no toxic cause", "Positive EEG / structural MRI in some", "Specific epilepsy syndromes (childhood absence, Dravet)"]
+      },
+      {
+        name: "Bacterial Meningitis / Encephalitis",
+        urgency: "HIGH",
+        features: ["Fever + seizure + meningeal signs", "Headache, photophobia, altered consciousness", "Bulging fontanelle in infants"],
+        workup: ["Blood cultures before LP", "Lumbar puncture: CSF analysis", "CBC, CRP, blood glucose", "CT if signs of raised ICP before LP"],
+        distinguishing: ["Systemic toxicity", "Photophobia, neck stiffness (Kernig, Brudzinski)", "Rash (petechiae/purpura = meningococcaemia)"]
+      }
+    ],
+    redFlags: ["Seizure >5 minutes (status epilepticus)", "Focal seizure (Todd's palsy afterwards)", "Fever + altered consciousness + meningeal signs", "Seizure in neonate (always serious)", "Postictal focal deficit", "Developmental regression", "New-onset seizure in previously well child", "Purpuric rash with fever + seizure"]
+  },
+  {
+    id: 7,
+    title: "Wheezing",
+    tags: ["Respiratory", "Common", "Variable Urgency"],
+    history: {
+      "Wheeze Characteristics": [
+        "Age of onset (first episode vs. recurrent)",
+        "Timing: episodic vs. continuous / persistent",
+        "Triggers: viral URI, exercise, allergens, cold air, smoke",
+        "Unilateral or bilateral",
+        "Associated with cough or shortness of breath",
+        "Response to bronchodilators (salbutamol)"
+      ],
+      "Associated Symptoms": [
+        "Work of breathing: retractions, nasal flaring",
+        "Cyanosis or oxygen desaturation",
+        "Fever (infection-triggered)",
+        "Failure to thrive (CF, cardiac)",
+        "Vomiting / regurgitation (GER-associated wheeze)",
+        "Stridor (upper airway component)"
+      ],
+      "Triggers & Risk Factors": [
+        "Viral upper respiratory infections (most common trigger)",
+        "Allergen exposure: dust mites, animals, pollen",
+        "Exercise-induced wheeze",
+        "Exposure to tobacco smoke / environmental pollution",
+        "Prematurity / bronchopulmonary dysplasia",
+        "Family history of asthma / atopy"
+      ],
+      "Medical History": [
+        "Previous episodes and treatment required",
+        "Hospitalisation / ICU admission for respiratory illness",
+        "Current controller medications (ICS, LTRA)",
+        "Perinatal history: premature birth, surfactant",
+        "GERD diagnosis",
+        "Eczema, allergic rhinitis"
+      ]
+    },
+    questions: [
+      { q: "Has this happened before, and what made it better?", r: "Recurrence + response to salbutamol strongly suggests asthma" },
+      { q: "Did it start after a choking episode or putting something in the mouth?", r: "Foreign body aspiration: unilateral persistent wheeze — requires bronchoscopy" },
+      { q: "Does the wheeze improve with salbutamol (puffer)?", r: "Reversibility with bronchodilator is key criterion for asthma" },
+      { q: "What triggers the episodes? Exercise, animals, dust?", r: "Identifies specific allergen or trigger for management" },
+      { q: "Is the child growing and gaining weight well?", r: "Poor growth with wheeze: cystic fibrosis, cardiac disease, immunodeficiency" },
+      { q: "Does the wheeze get worse after feeds or when lying down?", r: "Post-prandial / positional wheeze → GER-induced bronchospasm" },
+      { q: "Was the baby born prematurely or need oxygen at birth?", r: "Prematurity: bronchopulmonary dysplasia causes recurrent wheeze" },
+      { q: "Is there a family history of asthma, eczema, or hay fever?", r: "Strong genetic component: atopic triad predicts asthma development" }
+    ],
+    differentials: [
+      {
+        name: "Bronchiolitis",
+        urgency: "MED",
+        features: ["Age <2 years (peak <6m)", "RSV epidemic season (winter)", "Wheeze + crepitations", "Tachypnoea, subcostal retractions"],
+        workup: ["Clinical diagnosis", "CXR: hyperinflation, atelectasis", "RSV antigen test", "SpO₂ monitoring"],
+        distinguishing: ["First episode wheeze in infant", "Preceding viral URI (3–5 days)", "No response needed (supportive only)", "RSV most common cause"]
+      },
+      {
+        name: "Asthma",
+        urgency: "MED",
+        features: ["Recurrent episodic wheeze", "Cough, shortness of breath", "Nocturnal / exercise-induced", "Responds to bronchodilators"],
+        workup: ["Spirometry with reversibility (>5y)", "FeNO (exhaled nitric oxide)", "Allergy testing", "CXR: hyperinflation"],
+        distinguishing: ["Recurrent episodes", "Atopic background", "Responds to salbutamol and ICS", "Positive family history"]
+      },
+      {
+        name: "Foreign Body Aspiration",
+        urgency: "HIGH",
+        features: ["Sudden onset wheeze in toddler", "Unilateral wheeze / reduced breath sounds", "History of choking episode"],
+        workup: ["CXR (inspiratory + expiratory): air trapping", "Flexible bronchoscopy for diagnosis + removal"],
+        distinguishing: ["Sudden onset", "Unilateral findings", "Toddler age (1–3y)", "Asymmetric auscultation"]
+      }
+    ],
+    redFlags: ["SpO₂ <92%", "Severe retractions / silent chest", "Cyanosis", "Inability to speak or feed", "Foreign body aspiration", "Poor response to bronchodilators", "First wheeze in neonate", "Failure to thrive with wheeze"]
+  },
+  {
+    id: 8,
+    title: "Cyanosis",
+    tags: ["Cardiac/Respiratory", "High Priority", "Emergency"],
+    history: {
+      "Cyanosis Characteristics": [
+        "Central (tongue, mucous membranes) vs. peripheral (acrocyanosis)",
+        "Age of onset: birth vs. postnatal",
+        "Constant vs. episodic (hypercyanotic spells)",
+        "Circumstances: at rest, feeding, crying",
+        "Distribution: lips, tongue, perioral, fingertips",
+        "Duration and reversibility with O₂"
+      ],
+      "Associated Symptoms": [
+        "Respiratory distress: grunting, retractions, tachypnoea",
+        "Feeding difficulties, sweating while feeding",
+        "Poor weight gain",
+        "Murmur or cardiac symptoms",
+        "Squatting in older children (TOF)",
+        "Syncope or loss of consciousness"
+      ],
+      "Perinatal History": [
+        "Gestational age and birth weight",
+        "Antenatal anomaly screening",
+        "Maternal diabetes (TGA, HCM risk)",
+        "Maternal drugs: prostaglandin inhibitors (ductus closure)",
+        "APGAR scores, resuscitation at birth",
+        "Family history of congenital heart disease"
+      ],
+      "Medical History": [
+        "Diagnosed CHD",
+        "Previous cardiac surgery / interventions",
+        "Respiratory illness: pneumonia, RDS",
+        "Methaemoglobinaemia exposure (nitrites, certain drugs)",
+        "Altitude exposure"
+      ]
+    },
+    questions: [
+      { q: "Is the tongue or inside the mouth blue, or just the hands and feet?", r: "Central cyanosis (tongue) = pathological; peripheral/acrocyanosis in newborn = often normal if warm" },
+      { q: "Did cyanosis appear at birth or develop over days/weeks?", r: "At birth: TGA, critical CHD; after ductal closure (day 2–3): ductal-dependent lesions" },
+      { q: "Does the baby turn blue during feeding or crying?", r: "Feeding-related cyanosis: cardiac (increased demand) or pulmonary" },
+      { q: "Does oxygen make the cyanosis better?", r: "Hyperoxia test: PaO₂ <150mmHg on 100% O₂ → cyanotic CHD likely (not pulmonary)" },
+      { q: "Does the child squat after exercise?", r: "Squatting increases SVR, reduces R→L shunt in TOF — classic sign" },
+      { q: "Any spell of sudden severe cyanosis with irritability?", r: "Hypercyanotic (Tet) spell in TOF: dynamic RVOT obstruction — emergency" },
+      { q: "Was there any antenatal scan showing heart problem?", r: "Antenatal diagnosis guides postnatal management" },
+      { q: "Any maternal diabetes or alcohol/drug use in pregnancy?", r: "Maternal DM: TGA, VSD; alcohol: ASD, VSD (fetal alcohol syndrome)" }
+    ],
+    differentials: [
+      {
+        name: "Cyanotic Congenital Heart Disease (e.g. TGA)",
+        urgency: "HIGH",
+        features: ["Central cyanosis from birth", "No respiratory distress initially (in TGA)", "Hyperoxia test fails (PaO₂ <150 on 100% O₂)"],
+        workup: ["CXR: 'egg on string' (TGA)", "ECG: RVH patterns", "Echocardiography: gold standard", "Hyperoxia test"],
+        distinguishing: ["O₂ unresponsive cyanosis", "Murmur may be absent in TGA", "D-TGA: parallel circulation, dependent on PDA"]
+      },
+      {
+        name: "Respiratory Distress Syndrome (Newborn)",
+        urgency: "HIGH",
+        features: ["Preterm infant", "Cyanosis + grunting, retractions, nasal flaring", "Worsens in first hours of life"],
+        workup: ["CXR: ground glass, air bronchograms", "ABG: hypoxia + hypercarbia", "SpO₂ monitoring"],
+        distinguishing: ["Prematurity risk factor", "Responds to supplemental O₂ and surfactant", "Resolves with treatment unlike cardiac cause"]
+      },
+      {
+        name: "Tetralogy of Fallot (TOF)",
+        urgency: "HIGH",
+        features: ["VSD + RVOT obstruction + RVH + overriding aorta", "Hypercyanotic spells with crying/feeding", "Boot-shaped heart on CXR"],
+        workup: ["Echo: diagnostic", "CXR: coeur en sabot", "ECG: RVH", "Saturation monitoring"],
+        distinguishing: ["Squatting in older child", "Hypercyanotic spells", "Systolic ejection murmur ULSB"]
+      }
+    ],
+    redFlags: ["Central cyanosis (any age)", "SpO₂ <85%", "Cyanosis + respiratory failure", "Hypercyanotic (Tet) spell", "Cyanosis appearing at day 2–3 (ductal closure)", "Failed hyperoxia test", "Cyanosis with poor perfusion / shock"]
+  },
+  {
+    id: 9,
+    title: "Stridor",
+    tags: ["Respiratory", "Upper Airway", "Urgent"],
+    history: {
+      "Stridor Characteristics": [
+        "Onset: acute vs. chronic / since birth",
+        "Phase: inspiratory, expiratory, or biphasic",
+        "Severity: at rest vs. only with agitation",
+        "Quality: high-pitched, low-pitched, musical",
+        "Worsening: when lying flat, feeding, crying",
+        "Associated voice change: hoarse, muffled, aphonic"
+      ],
+      "Associated Symptoms": [
+        "Fever (infection-related)",
+        "Drooling / inability to swallow (epiglottitis)",
+        "Barking cough (croup)",
+        "Respiratory distress and work of breathing",
+        "Cyanosis / desaturation",
+        "Difficulty feeding or swallowing",
+        "Positional preference (lying vs. sitting)"
+      ],
+      "Exposures & Events": [
+        "Choking episode / foreign body",
+        "Trauma to neck / airway",
+        "Recent intubation (subglottic stenosis)",
+        "Dental work / allergen exposure (anaphylaxis)",
+        "Sick contacts (croup season: autumn/winter)",
+        "Vaccination status (Hib → epiglottitis)"
+      ],
+      "Past Medical History": [
+        "Congenital airway anomaly",
+        "Previous stridor episodes (croup-prone child)",
+        "Tracheomalacia / laryngomalacia since birth",
+        "Previous surgeries: tracheo-oesophageal repair",
+        "Allergic history (anaphylaxis risk)"
+      ]
+    },
+    questions: [
+      { q: "When did the stridor start, and was onset sudden or gradual?", r: "Sudden onset: foreign body / anaphylaxis; gradual: croup / epiglottitis" },
+      { q: "Is there a barking cough and hoarse voice?", r: "Barking (seal-like) cough + hoarse voice = croup (laryngotracheobronchitis)" },
+      { q: "Is there drooling or difficulty swallowing?", r: "Drooling = epiglottitis (cannot swallow secretions) — DO NOT examine throat" },
+      { q: "Has the child been vaccinated against Hib?", r: "Hib vaccine: dramatically reduced epiglottitis incidence — unvaccinated at risk" },
+      { q: "Was there a choking event before the stridor started?", r: "Foreign body aspiration: sudden onset in toddler, no fever" },
+      { q: "Is the stridor present since birth and worse when crying/feeding?", r: "Congenital laryngomalacia: inspiratory stridor from birth, worse when supine or feeding" },
+      { q: "Did the child eat anything new or get stung by an insect?", r: "Anaphylaxis: stridor + urticaria + hypotension after allergen" },
+      { q: "Does the stridor improve when the child is calm or upright?", r: "Better when calm/upright = laryngomalacia or mild croup; not so in epiglottitis" }
+    ],
+    differentials: [
+      {
+        name: "Croup (Viral Laryngotracheobronchitis)",
+        urgency: "MED",
+        features: ["Age 6m–3y", "Barking cough, hoarse voice, inspiratory stridor", "Autumn/winter, preceded by URI", "Low-grade fever"],
+        workup: ["Clinical diagnosis", "CXR: steeple sign (subglottic narrowing)", "O₂ saturation", "Westley Croup Score"],
+        distinguishing: ["Barking cough + hoarse voice", "No drooling", "Responds to nebulised adrenaline + oral dexamethasone"]
+      },
+      {
+        name: "Epiglottitis",
+        urgency: "HIGH",
+        features: ["Rapid onset high fever", "Toxic appearance, drooling, dysphagia", "Tripod position, inspiratory stridor", "Muffled voice"],
+        workup: ["DO NOT disturb child — DO NOT examine throat", "CXR lateral neck: thumbprint sign", "Secure airway first (anaesthesia + ENT)", "Blood culture after airway secured"],
+        distinguishing: ["Toxic-appearing", "Drooling", "Muffled (hot potato) voice", "No barking cough", "Prefers sitting forward"]
+      },
+      {
+        name: "Laryngomalacia",
+        urgency: "LOW",
+        features: ["Inspiratory stridor since birth", "Worse supine, crying, URTI", "Usually self-resolves by 12–18m"],
+        workup: ["Flexible nasolaryngoscopy: diagnostic", "SpO₂ if feeding issues or apnoea"],
+        distinguishing: ["Present from birth", "Improves prone", "Feeding difficulties in severe cases", "Most common cause of chronic stridor in infants"]
+      }
+    ],
+    redFlags: ["Drooling (epiglottitis until proven otherwise)", "Toxic / ill appearance", "Tripod positioning", "Cyanosis / SpO₂ <92%", "Stridor at rest", "Sudden onset (foreign body / anaphylaxis)", "Rapidly worsening stridor", "Failure to respond to standard croup treatment"]
+  },
+  {
+    id: 10,
+    title: "Syncope",
+    tags: ["Cardiology/Neurology", "Common", "Usually Benign"],
+    history: {
+      "Event Description": [
+        "Prodrome: dizziness, nausea, visual changes, palpitations",
+        "Position at time of event: standing, sitting",
+        "Activity: resting, exercising, emotional stress",
+        "Duration of loss of consciousness",
+        "Recovery time and quality (immediate vs. prolonged confusion)",
+        "Movements during episode (tonic-clonic vs. stiffening)"
+      ],
+      "Triggers": [
+        "Prolonged standing / hot environment",
+        "Pain, fear, emotional stress, sight of blood",
+        "Exercise or exertion",
+        "Sudden loud noise (LQTS trigger)",
+        "Micturition, defecation, cough",
+        "Dehydration, fasting, menstruation"
+      ],
+      "Cardiac Symptoms": [
+        "Palpitations immediately before syncope",
+        "Chest pain with or after syncope",
+        "Syncope during exercise (cardiac red flag)",
+        "Family history of sudden cardiac death <40y",
+        "Family history of cardiomyopathy / channelopathy",
+        "Congenital heart disease"
+      ],
+      "Neurological & Other": [
+        "Tongue biting, post-ictal confusion (seizure)",
+        "Incontinence during event",
+        "Headache afterwards",
+        "Known epilepsy or previous seizures",
+        "Current medications (QT-prolonging drugs)",
+        "Drug or substance use"
+      ]
+    },
+    questions: [
+      { q: "What were you doing when it happened?", r: "Vasovagal: standing, hot room; Cardiac: during exercise is red flag" },
+      { q: "Did you have any warning (dizzy, nausea, vision going grey) before collapsing?", r: "Prodrome = vasovagal; no warning = cardiac arrhythmia" },
+      { q: "How long were you unconscious, and how quickly did you recover?", r: "VVS: seconds, quick recovery; Prolonged (>5min) + confusion → seizure" },
+      { q: "Did anyone see your body move or jerk during the episode?", r: "Tonic-clonic movements + tongue bite + postictal confusion = seizure not syncope" },
+      { q: "Did it happen during exercise or sports?", r: "Exertional syncope = cardiac cause until proven otherwise (HCM, LQTS, arrhythmia)" },
+      { q: "Was there any pounding heartbeat before you fainted?", r: "Palpitations before → arrhythmic syncope (SVT, VT, LQTS)" },
+      { q: "Has anyone in the family died suddenly or unexpectedly at a young age?", r: "Family history of sudden cardiac death: LQTS, Brugada, HCM — mandatory to ask" },
+      { q: "Do you hold your breath when upset, and how old is the child?", r: "Breath-holding spells: 6m–5y, after emotional trigger, can cause brief LOC" }
+    ],
+    differentials: [
+      {
+        name: "Vasovagal Syncope (Neurocardiogenic)",
+        urgency: "LOW",
+        features: ["Prodrome: dizziness, pallor, nausea", "Trigger: standing, heat, pain, blood", "Quick recovery, feels tired after"],
+        workup: ["ECG (baseline)", "Orthostatic BP measurements", "Tilt-table test if recurrent"],
+        distinguishing: ["Classic prodrome", "Benign triggers", "Immediate recovery", "Most common cause in adolescents"]
+      },
+      {
+        name: "Long QT Syndrome (LQTS)",
+        urgency: "HIGH",
+        features: ["Syncope during exercise / startle / swimming", "No prodrome", "Family history sudden death", "Torsades de pointes on ECG during event"],
+        workup: ["12-lead ECG: corrected QTc >450ms (male) / >460ms (female)", "Genetic testing (KCNQ1, KCNH2, SCN5A)", "Exercise stress test", "Holter monitor"],
+        distinguishing: ["Exertional or startle-triggered", "Prolonged QTc on ECG", "Family history SCD", "Risk of VF/VT"]
+      },
+      {
+        name: "Breath-Holding Spell",
+        urgency: "LOW",
+        features: ["Age 6 months – 5 years", "After emotional trigger (anger, pain, frustration)", "Cyanotic or pallid type", "Brief LOC, quick recovery"],
+        workup: ["Clinical diagnosis", "ECG if pallid type (exclude cardiac pause)", "Iron studies (iron deficiency associated)"],
+        distinguishing: ["Predictable emotional trigger", "Child cries then holds breath", "Self-limited, resolves by age 5–6"]
+      }
+    ],
+    redFlags: ["Syncope during exercise", "No prodrome", "Family history of sudden cardiac death <40y", "Palpitations before syncope", "Chest pain with syncope", "Prolonged LOC or postictal confusion", "Abnormal ECG (prolonged QTc, delta waves, PR changes)", "Known CHD"]
+  },
+  {
+    id: 11,
+    title: "Periorbital Edema",
+    tags: ["Nephrology/Allergy", "Important", "Variable Urgency"],
+    history: {
+      "Edema Characteristics": [
+        "Onset: acute vs. gradual",
+        "Timing: worse in morning, better after activity",
+        "Unilateral vs. bilateral",
+        "Spread: eyelids only vs. face vs. generalised",
+        "Pitting vs. non-pitting",
+        "Duration and progression"
+      ],
+      "Associated Symptoms": [
+        "Frothy / foamy urine (proteinuria)",
+        "Decreased urine output",
+        "Abdominal distension (ascites)",
+        "Scrotal or labial edema",
+        "Puffy face / weight gain (fluid retention)",
+        "Itching, urticaria, rash (allergic)",
+        "Fever, sore throat (post-streptococcal)"
+      ],
+      "Recent Events": [
+        "Recent upper respiratory tract infection",
+        "Insect bite near eye",
+        "New cosmetics, shampoo, allergen exposure",
+        "New medication (ACEi, NSAIDs)",
+        "Recent travel / water contact",
+        "Contact with infected person (periorbital cellulitis)"
+      ],
+      "Past Medical History": [
+        "Previous episodes (recurrent → nephrotic)",
+        "Known renal, cardiac, hepatic disease",
+        "Thyroid disease (myxedema)",
+        "Allergy / atopy history",
+        "Family history of nephrotic syndrome",
+        "Protein intake and nutritional status"
+      ]
+    },
+    questions: [
+      { q: "Is the swelling worse in the morning and better by evening?", r: "Nephrotic syndrome: edema worse after lying flat (overnight) → classic morning periorbital puffiness" },
+      { q: "Have you noticed foamy or bubbly urine?", r: "Frothy urine = heavy proteinuria = nephrotic syndrome until proven otherwise" },
+      { q: "Is there swelling anywhere else, like the belly or genitals?", r: "Generalised edema (anasarca) = nephrotic or cardiac / hepatic" },
+      { q: "Is the swelling on one side only?", r: "Unilateral → periorbital cellulitis, insect bite, trauma, or abscess" },
+      { q: "Any recent sore throat or skin infection (impetigo)?", r: "Post-streptococcal glomerulonephritis: edema + haematuria + hypertension 1–3 weeks after infection" },
+      { q: "Any red, swollen skin around the eye with fever?", r: "Periorbital (preseptal) or orbital cellulitis — urgent ophthalmologic assessment" },
+      { q: "Any recent insect bite, new soap, or cosmetics?", r: "Allergic contact dermatitis or insect bite most common in unilateral cases" },
+      { q: "Any decrease in urine output or blood-coloured urine?", r: "Oliguria + haematuria + hypertension = nephritic syndrome (PSGN, IgA nephropathy)" }
+    ],
+    differentials: [
+      {
+        name: "Nephrotic Syndrome",
+        urgency: "MED",
+        features: ["Bilateral periorbital edema (AM)", "Frothy urine", "Ascites, genital edema", "Age 2–8y (minimal change most common)"],
+        workup: ["Urinalysis: 3+ to 4+ protein", "24h urine protein / urine PCR >200mg/mmol", "Serum albumin <25g/L", "Lipids elevated", "C3/C4 normal in MCNS"],
+        distinguishing: ["Massive proteinuria", "Hypoalbuminaemia", "Hyperlipidaemia", "Responds to steroids (MCNS)"]
+      },
+      {
+        name: "Periorbital (Preseptal) Cellulitis",
+        urgency: "HIGH",
+        features: ["Unilateral eyelid swelling", "Erythema, warmth, tenderness", "Fever", "No proptosis or restricted eye movement"],
+        workup: ["CBC, CRP", "Blood culture", "CT orbits if proptosis or concern for orbital spread", "Swab if skin break"],
+        distinguishing: ["Unilateral", "Erythema + warmth (inflammatory signs)", "Fever", "No proteinuria"]
+      },
+      {
+        name: "Allergic Reaction",
+        urgency: "LOW",
+        features: ["Acute onset bilateral or unilateral", "Itching, urticaria elsewhere", "Allergen exposure history", "Non-pitting, soft swelling"],
+        workup: ["Clinical diagnosis", "Allergy testing if recurrent", "Check BP if systemic anaphylaxis concern"],
+        distinguishing: ["Pruritus", "Rapid onset after exposure", "No fever", "Responds to antihistamines / steroids"]
+      }
+    ],
+    redFlags: ["Proptosis / restricted eye movement (orbital cellulitis)", "Visual changes", "Massive edema + respiratory distress (pleural effusion)", "Blood in urine + hypertension + edema (nephritic)", "Bilateral eyelid erythema with fever + septic appearance", "Rapidly spreading cellulitis"]
+  },
+  {
+    id: 12,
+    title: "Pallor",
+    tags: ["Haematology", "Common", "Variable Urgency"],
+    history: {
+      "Pallor Characteristics": [
+        "Onset: acute vs. gradual",
+        "Sites: conjunctival pallor (most reliable), palmar crease, mucous membranes",
+        "Associated jaundice (haemolytic anaemia)",
+        "Associated splenomegaly symptoms",
+        "Colour change: yellow + pallor = haemolytic",
+        "Skin colour baseline (ethnicity)"
+      ],
+      "Associated Symptoms": [
+        "Fatigue, exercise intolerance, decreased activity",
+        "Shortness of breath, palpitations",
+        "Poor feeding (infants), poor weight gain",
+        "Headache, dizziness",
+        "Jaundice, dark urine (haemolysis)",
+        "Bone pain (leukaemia, sickle cell)",
+        "Bruising / bleeding / petechiae (aplastic / leukaemia)"
+      ],
+      "Dietary History": [
+        "Iron-rich foods: red meat, legumes, fortified cereals",
+        "Excessive cow's milk intake (>500mL/day in toddlers)",
+        "Vegetarian/vegan diet",
+        "Breastfeeding beyond 6 months without supplementation",
+        "Fussy eating patterns",
+        "Pica (ice, soil, clay — iron deficiency)"
+      ],
+      "Past Medical & Family History": [
+        "Prematurity (low iron stores at birth)",
+        "Family history: sickle cell, thalassaemia, G6PD deficiency, hereditary spherocytosis",
+        "Country of origin (thalassaemia belt)",
+        "Previous anaemia, treatment, response to iron",
+        "Chronic illness (IBD, renal disease)",
+        "Recurrent infections (immunodeficiency)"
+      ]
+    },
+    questions: [
+      { q: "How long has the child looked pale, and did it come on suddenly or gradually?", r: "Sudden pallor = acute blood loss or haemolysis; gradual = nutritional anaemia" },
+      { q: "Does the child eat a lot of cow's milk? How much per day?", r: "Iron deficiency: excessive cow's milk (poor iron + occult GI blood loss from protein intolerance)" },
+      { q: "Any pica — eating ice, soil, clay, or starchy foods?", r: "Pica is a classic behavioural indicator of iron deficiency anaemia" },
+      { q: "Any jaundice, or has anyone noticed the whites of the eyes going yellow?", r: "Pallor + jaundice = haemolytic anaemia (spherocytosis, G6PD, haemoglobinopathy)" },
+      { q: "Any unusual bruising, prolonged bleeding, or bone pain?", r: "Bruising + pallor + bone pain → leukaemia must be excluded" },
+      { q: "Is there blood in the stool or urine?", r: "GI blood loss: iron deficiency; dark urine = haemoglobinuria in haemolysis" },
+      { q: "Any family members with known blood disorders or anaemia?", r: "Thalassaemia, sickle cell, G6PD, hereditary spherocytosis are hereditary" },
+      { q: "Was the baby born premature or have a low birth weight?", r: "Premature infants born with reduced iron stores, at risk for iron deficiency by 2–3 months" }
+    ],
+    differentials: [
+      {
+        name: "Iron Deficiency Anaemia",
+        urgency: "LOW",
+        features: ["Gradual onset, age 6m–2y or adolescence", "Pica, irritability, poor appetite", "Excessive cow's milk, poor iron diet"],
+        workup: ["CBC: microcytic hypochromic anaemia (low MCV)", "Low serum ferritin (most sensitive)", "Low serum iron, elevated TIBC", "RDW elevated"],
+        distinguishing: ["Microcytic anaemia", "Low ferritin", "Responds to oral iron in 4 weeks", "Most common anaemia in children worldwide"]
+      },
+      {
+        name: "Haemolytic Anaemia (e.g. G6PD / Spherocytosis)",
+        urgency: "MED",
+        features: ["Pallor + jaundice", "Splenomegaly", "Dark urine in crises", "Triggered by infection or oxidative stress (G6PD)"],
+        workup: ["CBC: normocytic/macrocytic, reticulocytosis", "Blood film: spherocytes / bite cells", "Bilirubin elevated (indirect)", "G6PD assay, Coombs test"],
+        distinguishing: ["Pallor + jaundice combination", "Elevated reticulocyte count", "Family history", "Positive family origin from Mediterranean/Africa/Asia"]
+      },
+      {
+        name: "Leukaemia (Acute Lymphoblastic Leukaemia)",
+        urgency: "HIGH",
+        features: ["Pallor + bruising + bone pain", "Lymphadenopathy, hepatosplenomegaly", "Recurrent infections, fatigue", "Peak age 2–5 years"],
+        workup: ["CBC: anaemia + thrombocytopenia + blast cells", "Blood film: lymphoblasts", "Bone marrow aspirate (diagnostic)", "LDH elevated"],
+        distinguishing: ["Pancytopenia (not isolated anaemia)", "Blast cells on film", "Bone pain prominent", "Lymphadenopathy + hepatosplenomegaly"]
+      }
+    ],
+    redFlags: ["Pallor + bruising + bone pain (leukaemia)", "Acute severe pallor with haemodynamic instability", "Pallor + jaundice + dark urine (haemolytic crisis)", "Hb <7 g/dL requiring transfusion", "Blast cells on blood film", "Fever with pallor (aplastic crisis)"]
+  },
+  {
+    id: 13,
+    title: "Limping",
+    tags: ["Orthopaedics", "Common", "Variable Urgency"],
+    history: {
+      "Gait Characteristics": [
+        "Onset: acute vs. insidious",
+        "Painless vs. painful limp",
+        "Which leg is affected",
+        "Pattern: antalgic (pain avoidance), Trendelenburg (hip abductor weakness)",
+        "Better or worse with activity / rest",
+        "Duration and progression"
+      ],
+      "Pain History": [
+        "Location: hip, thigh, knee, ankle, foot",
+        "Note: hip pathology often refers pain to knee",
+        "Severity and effect on activity",
+        "Night pain (malignancy, osteomyelitis)",
+        "Morning stiffness (JIA)",
+        "Timing: worst in morning (JIA) vs. after activity"
+      ],
+      "Associated Symptoms": [
+        "Fever, malaise (infection / malignancy)",
+        "Recent trauma or fall",
+        "Recent viral illness (transient synovitis follows URTI)",
+        "Swelling, warmth, erythema of joint",
+        "Rash, diarrhoea (reactive arthritis)",
+        "Weight loss, night sweats (malignancy)"
+      ],
+      "Medical & Family History": [
+        "Previous similar episodes",
+        "Sickle cell disease (vaso-occlusive, avascular necrosis)",
+        "Coagulopathy (haemarthrosis)",
+        "Obesity (SCFE risk)",
+        "Family history of JIA or autoimmune disease",
+        "Vaccination history (reactive arthritis / septic arthritis)"
+      ]
+    },
+    questions: [
+      { q: "When exactly did the limp start and was there any injury?", r: "Trauma → fracture, toddler's fracture; atraumatic acute → septic arthritis, transient synovitis" },
+      { q: "Is the child refusing to walk, or just favouring one leg?", r: "Complete refusal to weight-bear = septic arthritis until proven otherwise" },
+      { q: "Is there any fever?", r: "Fever + limp = septic arthritis / osteomyelitis — orthopaedic emergency" },
+      { q: "Was there a recent cold or viral illness 1–2 weeks ago?", r: "Transient synovitis (irritable hip): follows viral URI, commonest cause of acute hip pain age 3–8" },
+      { q: "Where is the pain — hip, knee, or thigh?", r: "Hip disease often refers to knee — always examine the hip in a child with knee pain" },
+      { q: "Is the pain worse in the morning and improves with movement?", r: "Morning stiffness relieved by activity = inflammatory (JIA)" },
+      { q: "Is the child overweight and an adolescent?", r: "Slipped capital femoral epiphysis (SCFE): obese adolescent, pain in hip/groin/knee, restricted IR" },
+      { q: "Any night pain waking from sleep?", r: "Night pain is a red flag for malignancy (osteosarcoma, leukaemia) or osteomyelitis" }
+    ],
+    differentials: [
+      {
+        name: "Transient Synovitis (Irritable Hip)",
+        urgency: "LOW",
+        features: ["Age 3–8 years, male predominance", "Acute onset hip pain / limp", "Follows viral URI", "Afebrile or low-grade fever"],
+        workup: ["Hip ultrasound: joint effusion", "CBC + CRP: normal or mildly elevated", "Kocher criteria (vs. septic arthritis)", "X-ray to exclude LCPD"],
+        distinguishing: ["Afebrile or low fever", "Normal/mild labs", "Resolves spontaneously in 1–2 weeks", "Kocher score ≤2"]
+      },
+      {
+        name: "Septic Arthritis",
+        urgency: "HIGH",
+        features: ["Fever, ill-appearing child", "Refusal to weight-bear", "Hot, swollen, tender joint", "Limited range of motion (especially IR hip)"],
+        workup: ["CBC: leukocytosis", "CRP, ESR: markedly elevated", "Blood culture", "Joint aspiration + culture (gold standard)", "Hip US: effusion"],
+        distinguishing: ["Kocher criteria: fever >38.5, ESR >40, WBC >12, non-weight-bearing (≥3 = 93% septic)", "Requires urgent surgical washout"]
+      },
+      {
+        name: "Legg-Calvé-Perthes Disease",
+        urgency: "MED",
+        features: ["Age 4–8 years, male", "Insidious onset hip/groin/thigh/knee pain", "Painless limp initially", "Avascular necrosis of femoral head"],
+        workup: ["X-ray hip: crescent sign, flattening", "MRI: earliest changes", "Bone scan if X-ray inconclusive"],
+        distinguishing: ["Insidious onset", "Limited internal rotation + abduction", "No fever", "X-ray changes diagnostic"]
+      }
+    ],
+    redFlags: ["Fever + refusal to weight-bear (septic arthritis)", "Night pain / bony tenderness (malignancy)", "Bilateral hip pain in obese adolescent (SCFE — can be bilateral)", "Limp + bruising without clear trauma (NAI / leukaemia)", "Progressive limp with weight loss", "Extreme restricted range of motion all directions"]
+  },
+  {
+    id: 14,
+    title: "Failure to Thrive",
+    tags: ["Growth", "Nutrition", "Chronic"],
+    history: {
+      "Growth History": [
+        "Birth weight, length, head circumference",
+        "Plot serial weights on growth chart (WHO 0–2y / CDC 2+y)",
+        "Weight crossing ≥2 major centile lines downward",
+        "When weight faltering began (before or after introduction of solids)",
+        "Height/length: proportionate vs. disproportionate",
+        "Head circumference (brain sparing in malnutrition)"
+      ],
+      "Dietary History": [
+        "Breastfeeding: frequency, duration, latch, milk supply",
+        "Formula: preparation method, volume, frequency",
+        "Introduction of solids: timing, texture, variety",
+        "Food refusal, texture aversion, mealtime behaviour",
+        "24-hour dietary recall",
+        "Family's socioeconomic status / food security"
+      ],
+      "Swallowing & GI Symptoms": [
+        "Vomiting / regurgitation frequency",
+        "Diarrhea / stool quality (malabsorption)",
+        "Abdominal distension",
+        "Difficulty swallowing (dysphagia)",
+        "Feeding fatigue (cardiac, pulmonary cause)"
+      ],
+      "Developmental & Social History": [
+        "Developmental milestones achieved",
+        "Parental mental health (maternal depression)",
+        "Social support, housing, relationship status",
+        "Child protection concerns",
+        "Interaction between caregiver and child",
+        "Family history of short stature vs. disease"
+      ]
+    },
+    questions: [
+      { q: "Can you walk me through exactly what the child eats and drinks in a typical day?", r: "Detailed 24-hour dietary recall often reveals inadequate caloric intake (most common cause)" },
+      { q: "How is breastfeeding going? Does the baby seem satisfied after feeds?", r: "Inadequate breastmilk supply or poor latch = inadequate caloric intake in infants" },
+      { q: "Is there vomiting, loose stools, or abdominal distension?", r: "GI causes: GERD, malabsorption (celiac, CF), food protein intolerance" },
+      { q: "Does the baby tire during feeding, sweat, or breathe fast?", r: "Feeding fatigue + sweating during feeds = congenital heart disease" },
+      { q: "Are there any concerns about the child's development or behaviour?", r: "Developmental delay + FTT = chromosomal, neurological or metabolic cause" },
+      { q: "How are things at home? Any stress, financial difficulties, or concerns about feeding?", r: "Psychosocial / environmental FTT is very common — non-judgmental inquiry essential" },
+      { q: "Does anyone else in the family have a similar growth pattern?", r: "Constitutional growth delay / familial short stature must be distinguished from pathological FTT" },
+      { q: "Any recurrent infections, diarrhea, or unusual smelling stools?", r: "Recurrent chest infections + greasy stools = cystic fibrosis must be excluded" }
+    ],
+    differentials: [
+      {
+        name: "Inadequate Caloric Intake (Non-organic FTT)",
+        urgency: "MED",
+        features: ["Most common cause (>80%)", "Dietary history reveals insufficient intake", "Normal examination, no GI symptoms", "Social/psychosocial factors present"],
+        workup: ["Dietary assessment", "Parental interaction observation", "Social history", "Basic labs to exclude organic cause"],
+        distinguishing: ["Weight low; length/head relatively spared", "Improves with adequate nutritional support", "Caregiver-child interaction often abnormal"]
+      },
+      {
+        name: "Gastroesophageal Reflux Disease",
+        urgency: "LOW",
+        features: ["Frequent vomiting / regurgitation", "Irritability, arching after feeds", "Weight loss or poor gain"],
+        workup: ["Clinical diagnosis in infants", "pH-impedance study if uncertain", "Upper GI if anatomical cause suspected"],
+        distinguishing: ["Post-feed vomiting prominent", "Responds to positioning + thickeners + PPI/H2 blocker"]
+      },
+      {
+        name: "Cystic Fibrosis",
+        urgency: "HIGH",
+        features: ["Recurrent chest infections", "Chronic cough, wheeze", "Steatorrhea: greasy, bulky, foul-smelling stools", "Failure to thrive despite good appetite"],
+        workup: ["Newborn screening (IRT)", "Sweat chloride test: >60mmol/L diagnostic", "CFTR mutation analysis", "Faecal elastase (pancreatic exocrine function)"],
+        distinguishing: ["Good appetite despite poor growth", "Respiratory + GI combination", "Finger clubbing", "Positive sweat test"]
+      }
+    ],
+    redFlags: ["Weight <3rd centile or crossing ≥2 centile lines", "Developmental regression", "Signs of abuse or neglect", "Recurrent infections (immunodeficiency)", "Chronic diarrhea + poor growth (CF, celiac)", "Dysmorphic features (chromosomal)", "FTT with cardiac/respiratory symptoms"]
+  },
+  {
+    id: 15,
+    title: "Irritability",
+    tags: ["Neurology/Infection", "Common", "Variable Urgency"],
+    history: {
+      "Irritability Characteristics": [
+        "Onset: acute vs. gradual",
+        "Constant vs. episodic",
+        "Inconsolable vs. consolable",
+        "Time of day patterns",
+        "Age of child (narrows differential significantly)",
+        "Change from baseline behaviour"
+      ],
+      "Associated Symptoms": [
+        "Fever (infection)",
+        "Vomiting (increased ICP, intussusception)",
+        "Rash (meningococcaemia, viral exanthem)",
+        "Ear pulling (otitis media)",
+        "Crying with leg movements (intussusception: episodic)",
+        "Bulging fontanelle (meningitis, in infants)",
+        "Refusing to move limb (fracture, osteomyelitis)"
+      ],
+      "Possible Pain Sources": [
+        "Ears: otitis media",
+        "Mouth: teething, herpetic gingivostomatitis",
+        "Musculoskeletal: fracture (NAI?), osteomyelitis",
+        "Abdomen: intussusception, colic, constipation",
+        "Eyes: corneal abrasion, hair tourniquet on digit/penis",
+        "GI: GERD, cow's milk protein intolerance (infant)"
+      ],
+      "Social & Developmental History": [
+        "Sleep pattern changes",
+        "Caregiver wellbeing (maternal depression)",
+        "Any changes in home environment",
+        "Developmental regression",
+        "Possibility of non-accidental injury"
+      ]
+    },
+    questions: [
+      { q: "Is the baby consolable or completely inconsolable?", r: "Inconsolable irritability in an infant = serious cause must be excluded (meningitis, intussusception, NAI)" },
+      { q: "Is there a fever?", r: "Fever + irritability = infection; meningitis in infant may present without classic meningeal signs" },
+      { q: "Is the baby pulling at their ears?", r: "Otitis media: most common bacterial cause of irritability in 6m–2y age group" },
+      { q: "Is the cry episodic — the child screams, then goes quiet, then screams again?", r: "Episodic colicky crying + drawing up legs = intussusception (sausage-shaped mass, redcurrant jelly stool)" },
+      { q: "Have you checked between the fingers and toes and around the penis?", r: "Hair tourniquet syndrome: hair wrapped around digit/penis — causes severe pain, often missed" },
+      { q: "Any history of injury, or could the baby have fallen?", r: "Non-accidental injury: irritability may be only presenting sign of occult fracture or intracranial injury" },
+      { q: "Any bulging of the soft spot on top of the head?", r: "Bulging fontanelle = raised ICP (meningitis, subdural haematoma)" },
+      { q: "Any rash, especially one that doesn't fade when pressed?", r: "Petechial/purpuric rash + irritability + fever = meningococcaemia — EMERGENCY" }
+    ],
+    differentials: [
+      {
+        name: "Acute Otitis Media",
+        urgency: "LOW",
+        features: ["Age 6m–2y", "Ear pain, pulling ears", "Fever, preceding URTI", "Irritability and sleep disturbance"],
+        workup: ["Otoscopy: red, bulging, opaque TM", "Clinical diagnosis", "Culture if perforation / discharge"],
+        distinguishing: ["Consolable between episodes", "Ear-specific findings on otoscopy", "Common recurrent cause"]
+      },
+      {
+        name: "Meningitis (Bacterial)",
+        urgency: "HIGH",
+        features: ["Fever, toxic appearance", "Irritability + bulging fontanelle in infants", "Older children: neck stiffness, photophobia", "Petechial rash (meningococcal)"],
+        workup: ["LP: CSF protein, glucose, cells, culture", "Blood culture before LP if stable", "CBC, CRP", "CT if signs raised ICP"],
+        distinguishing: ["Inconsolable", "No focus of infection", "Bulging fontanelle", "Classic signs may be absent in infant <3m"]
+      },
+      {
+        name: "Intussusception",
+        urgency: "HIGH",
+        features: ["Age 6m–2y", "Episodic severe colicky pain", "Drawing up legs", "Redcurrant jelly stool (late sign)", "Palpable sausage-shaped mass RUQ"],
+        workup: ["Abdominal ultrasound: target sign (doughnut sign)", "Abdominal X-ray: paucity of bowel gas RLQ", "Air/contrast enema: diagnostic + therapeutic"],
+        distinguishing: ["Episodic pattern (quiet between attacks)", "Lethargy in between episodes", "Classic presentation age 3m–3y"]
+      }
+    ],
+    redFlags: ["Inconsolable crying in infant", "Petechial rash + fever", "Bulging fontanelle", "Episodic colic with lethargy (intussusception)", "Focal neurological signs", "Suspected NAI", "Blank staring spells or seizures", "Bruising without clear history"]
+  },
+  {
+    id: 16,
+    title: "Headache",
+    tags: ["Neurology", "Common", "Variable Urgency"],
+    history: {
+      "Headache Characteristics": [
+        "Location: frontal, occipital, temporal, global, unilateral",
+        "Quality: throbbing, pressure, stabbing, dull",
+        "Severity: scale 1–10, effect on activities",
+        "Onset: gradual vs. thunderclap (sudden severe)",
+        "Duration: minutes, hours, days",
+        "Frequency and pattern: episodic vs. daily"
+      ],
+      "Associated Symptoms": [
+        "Nausea / vomiting",
+        "Photophobia, phonophobia (migraine)",
+        "Aura: visual changes, tingling, weakness (migraine with aura)",
+        "Fever (infectious cause)",
+        "Neck stiffness, photophobia (meningitis)",
+        "Visual changes: blurring, double vision (ICP)",
+        "Morning headache worse on waking (ICP, brain tumour)"
+      ],
+      "Aggravating / Relieving Factors": [
+        "Worse with Valsalva / bending forward",
+        "Exercise-induced headache",
+        "Relieved by sleep (migraine)",
+        "Menstrual cycle association (adolescent girls)",
+        "Caffeine / screen time",
+        "Positional: worse when lying (ICP) vs. sitting"
+      ],
+      "Past Medical & Social History": [
+        "Family history of migraine (strong genetic link)",
+        "Previous head trauma (post-concussive headache)",
+        "School difficulties / anxiety / stress",
+        "Sleep quality",
+        "Medications: overuse headache (analgesic > 15d/month)",
+        "Hypertension",
+        "Obesity (idiopathic intracranial hypertension)"
+      ]
+    },
+    questions: [
+      { q: "Is the headache there when you wake up in the morning?", r: "Morning headache worsened by lying down = raised ICP (brain tumour, hydrocephalus, IIH)" },
+      { q: "Did the headache come on suddenly like a thunderclap?", r: "Thunderclap onset = subarachnoid haemorrhage until proven otherwise — emergency" },
+      { q: "Does the headache come with nausea, light sensitivity, or sound sensitivity?", r: "Classic migraine: photophobia + phonophobia + nausea + unilateral throbbing" },
+      { q: "Does anyone in the family get migraines?", r: "Migraine has >80% concordance in first-degree relatives — key history point" },
+      { q: "Is the headache getting worse over weeks, or are there any new neurological symptoms?", r: "Progressive worsening + neurological signs = space-occupying lesion must be excluded" },
+      { q: "Any neck stiffness, fever, or sensitivity to light?", r: "Meningeal signs + fever + headache = meningitis — emergency LP" },
+      { q: "Does the headache go away completely with sleep?", r: "Resolves with sleep = migraine (functional headaches do not reliably resolve with sleep)" },
+      { q: "How much pain medication are you taking per week?", r: "Analgesic overuse headache: frequent use of paracetamol/ibuprofen > 10–15 days/month" }
+    ],
+    differentials: [
+      {
+        name: "Migraine",
+        urgency: "LOW",
+        features: ["Unilateral or bilateral in children", "Throbbing, moderate-severe", "Nausea/vomiting, photophobia", "Aura in 20–30%", "Relieved by sleep"],
+        workup: ["Clinical diagnosis (ICHD-3 criteria)", "Neuroimaging if atypical or neurological signs", "Check BP"],
+        distinguishing: ["Positive family history", "Responds to triptans/NSAIDs", "Functional impairment during attack", "Normal neuro exam between attacks"]
+      },
+      {
+        name: "Tension-Type Headache",
+        urgency: "LOW",
+        features: ["Bilateral, band-like pressure", "Mild-moderate severity", "No nausea/vomiting", "Not worsened by activity"],
+        workup: ["Clinical diagnosis", "Rule out secondary causes"],
+        distinguishing: ["'Hat band' distribution", "Associated stress / anxiety / school issues", "No aura, no nausea", "Responds to simple analgesia"]
+      },
+      {
+        name: "Raised Intracranial Pressure / Brain Tumour",
+        urgency: "HIGH",
+        features: ["Morning headache", "Vomiting (often projectile)", "Progressive worsening", "Papilloedema on fundoscopy", "Diplopia / gait changes"],
+        workup: ["MRI brain (CT if emergency)", "Fundoscopy (papilloedema)", "Neuro-ophthalmology referral"],
+        distinguishing: ["Progressive course", "Morning onset", "Vomiting without nausea", "Focal neurological signs", "Abnormal fundoscopy"]
+      }
+    ],
+    redFlags: ["Thunderclap onset (worst headache of life)", "Progressive worsening over weeks", "Morning headache + vomiting", "Papilloedema", "Focal neurological signs", "Fever + neck stiffness", "Headache after head trauma", "New headache in child <3y", "Wakes from sleep with headache"]
+  },
+  {
+    id: 17,
+    title: "Skin Rash",
+    tags: ["Dermatology/Infection", "Very Common", "Variable Urgency"],
+    history: {
+      "Rash Characteristics": [
+        "Primary lesion type: macule, papule, vesicle, pustule, urticaria, petechiae",
+        "Distribution: localised vs. generalised; centripetal vs. centrifugal",
+        "Colour: erythematous, violaceous, purpuric",
+        "Blanches with pressure? (vital — non-blanching = petechiae/purpura)",
+        "Evolution: how has it spread and changed",
+        "Pruritic vs. non-pruritic"
+      ],
+      "Associated Symptoms": [
+        "Fever — onset relative to rash (before / concurrent / after)",
+        "Systemic symptoms: malaise, arthralgia, conjunctivitis",
+        "Lymphadenopathy",
+        "Mucosal involvement (lips, eyes, genitals → SJS/KD)",
+        "Respiratory symptoms",
+        "Preceding sore throat (strep → scarlatina / PSGN)"
+      ],
+      "Exposures": [
+        "Sick contacts with similar rash",
+        "New medications (drug reaction)",
+        "New soaps, detergents, cosmetics (contact dermatitis)",
+        "Travel history",
+        "Animal / insect contact",
+        "Vaccination history (viral exanthems, varicella)"
+      ],
+      "Past Medical History": [
+        "Previous similar rashes",
+        "Atopic dermatitis / eczema",
+        "Allergic history",
+        "Immunisation status (measles, varicella, rubella)",
+        "Immunodeficiency (opportunistic infections)"
+      ]
+    },
+    questions: [
+      { q: "Does the rash go away when you press on it with a glass?", r: "Blanching = vascular/inflammatory; Non-blanching (petechiae/purpura) = blood extravasation — serious" },
+      { q: "Did the fever come first, or the rash?", r: "Roseola: fever 3–5 days then defervescence + rash; Scarlet fever: fever + rash simultaneously; Measles: fever 3–5 days then rash" },
+      { q: "Is the rash itchy?", r: "Pruritic: eczema, urticaria, varicella, scabies; Non-pruritic: viral exanthem, meningococcal" },
+      { q: "Any new medicines started recently?", r: "Drug reactions: maculopapular, urticarial; Stevens-Johnson syndrome (SJS) → emergency" },
+      { q: "Are there any blisters or sores in the mouth, eyes, or genitals?", r: "Mucosal involvement (≥2 sites) + skin detachment = SJS/TEN — EMERGENCY" },
+      { q: "Has the child been in contact with anyone with chickenpox, measles, or similar illness?", r: "Varicella: vesicular, centripetal, all stages present; Measles: koplik spots, cephalocaudal spread" },
+      { q: "Any joint pains, swollen lymph nodes, or red eyes?", r: "Kawasaki disease: rash + conjunctivitis + lymphadenopathy + fever ≥5 days" },
+      { q: "Is the rash in skin creases, between fingers, or causing intense night itching?", r: "Scabies: intensely pruritic, burrows in web spaces, nocturnal itch" }
+    ],
+    differentials: [
+      {
+        name: "Viral Exanthem (Roseola / Hand-Foot-Mouth)",
+        urgency: "LOW",
+        features: ["Maculopapular rash following fever", "Age <3 years (roseola); all ages (HFMD)", "Self-limiting", "Blanching rash"],
+        workup: ["Clinical diagnosis", "Roseola: HHV-6", "HFMD: Coxsackievirus A16"],
+        distinguishing: ["Roseola: fever resolves then rash appears", "HFMD: vesicles on palms/soles + oral ulcers", "Well-appearing child"]
+      },
+      {
+        name: "Meningococcal Disease",
+        urgency: "HIGH",
+        features: ["Fever + non-blanching petechiae/purpura", "Toxic appearing", "Rapidly spreading rash", "Meningeal signs"],
+        workup: ["Blood cultures IMMEDIATELY", "LP (if stable)", "CBC, CRP", "Immediate antibiotics — do NOT wait for results"],
+        distinguishing: ["Non-blanching — critical finding", "Rapidly progressive", "Purpura fulminans = fulminant septicaemia", "EMERGENCY — antibiotics within 30 minutes"]
+      },
+      {
+        name: "Urticaria (Allergic / Viral)",
+        urgency: "MED",
+        features: ["Pruritic wheals", "Raised, erythematous, blanching", "Migratory within hours", "May have angioedema"],
+        workup: ["Clinical diagnosis", "Allergy testing if recurrent", "Check for anaphylaxis signs (BP, resp rate)"],
+        distinguishing: ["Intensely itchy", "Lesions move / resolve within 24h", "Trigger identifiable (food, drug, viral)"]
+      }
+    ],
+    redFlags: ["Non-blanching petechiae or purpura", "Mucosal involvement (lips, eyes, genitals)", "Skin peeling / Nikolsky sign", "Fever + non-blanching rash = EMERGENCY", "Rapidly spreading rash in ill-appearing child", "Signs of anaphylaxis", "Rash + altered consciousness"]
+  },
+  {
+    id: 18,
+    title: "Sore Throat",
+    tags: ["ENT/Infectious", "Very Common", "Usually Benign"],
+    history: {
+      "Throat Symptoms": [
+        "Duration of sore throat",
+        "Severity: effect on swallowing, eating, drinking",
+        "Exudate on tonsils (white patches)",
+        "Uvular deviation (peritonsillar abscess)",
+        "Drooling / inability to swallow (epiglottitis / PTA)",
+        "Muffled/hot potato voice"
+      ],
+      "Associated Symptoms": [
+        "Fever (height and duration)",
+        "Rhinorrhea, cough (viral: favours viral origin)",
+        "Headache, nausea, abdominal pain (group A strep)",
+        "Rash: scarlatiniform (scarlet fever)",
+        "Anterior cervical lymphadenopathy (strep)",
+        "Posterior cervical adenopathy (EBV)",
+        "Fatigue, splenomegaly (EBV)"
+      ],
+      "Exposures": [
+        "Sick contacts with confirmed strep",
+        "School or family cluster (strep is contagious)",
+        "Kissing or close contact (EBV — infectious mononucleosis)",
+        "Immunisation status"
+      ],
+      "Past Medical History": [
+        "Frequency of sore throats (>7/year → tonsillectomy criteria)",
+        "Previous peritonsillar abscess",
+        "Rheumatic fever history (strep must be treated)",
+        "Penicillin allergy",
+        "Immunodeficiency"
+      ]
+    },
+    questions: [
+      { q: "Is there any difficulty swallowing or is the child drooling?", r: "Drooling / inability to swallow = PTA or epiglottitis — do not examine blindly" },
+      { q: "Is the voice muffled or changed (hot potato voice)?", r: "Muffled voice suggests peritonsillar abscess — urgent ENT review" },
+      { q: "Is there a sandpaper rash on the body?", r: "Scarlatiniform rash + sore throat = scarlet fever (Group A Strep) — needs antibiotics" },
+      { q: "Is there a runny nose, cough, or hoarse voice alongside the sore throat?", r: "Cough + rhinorrhea + hoarseness strongly suggests viral pharyngitis (not strep)" },
+      { q: "How many times has the child had a sore throat this year or last year?", r: "Recurrent tonsillitis: SIGN criteria for tonsillectomy if ≥7 episodes/year or ≥5 for 2 years" },
+      { q: "Any extreme fatigue, swollen glands all over, or difficulty opening the mouth?", r: "EBV / Infectious mononucleosis: posterior lymphadenopathy + fatigue + tonsillar exudate" },
+      { q: "Is the child able to open their mouth fully, or is trismus present?", r: "Trismus = peritonsillar abscess or deep neck space infection" },
+      { q: "Any abdominal pain or headache alongside the sore throat?", r: "Abdominal pain + headache common in Group A Strep pharyngitis (especially in children)" }
+    ],
+    differentials: [
+      {
+        name: "Viral Pharyngitis",
+        urgency: "LOW",
+        features: ["Rhinorrhea, cough, hoarse voice", "Erythematous throat without exudate", "Low-grade fever", "Self-limiting 5–7 days"],
+        workup: ["Clinical diagnosis", "Centor/McIsaac score <3: viral likely"],
+        distinguishing: ["Cough + rhinorrhea + hoarseness", "No exudate", "No tender anterior nodes", "No antibiotic needed"]
+      },
+      {
+        name: "Group A Streptococcal Pharyngitis",
+        urgency: "MED",
+        features: ["Sudden onset sore throat", "Tonsillar exudate", "Fever >38.5°C", "Anterior cervical tender lymphadenopathy", "No cough, no rhinorrhea"],
+        workup: ["Rapid Strep Antigen Test", "Throat culture (gold standard)", "McIsaac score: treat if ≥4 or RAT positive"],
+        distinguishing: ["Centor criteria: exudate + anterior nodes + fever + no cough", "Sandpaper rash = scarlet fever", "Must treat to prevent rheumatic fever"]
+      },
+      {
+        name: "Peritonsillar Abscess",
+        urgency: "HIGH",
+        features: ["Unilateral tonsil swelling", "Uvular deviation to opposite side", "Trismus, muffled voice", "Drooling, fever"],
+        workup: ["Clinical diagnosis", "Intraoral ultrasound or CT neck if uncertain", "FBC, CRP"],
+        distinguishing: ["Unilateral bulging", "Uvular deviation", "Trismus (hallmark)", "Requires needle aspiration / incision and drainage"]
+      }
+    ],
+    redFlags: ["Drooling / inability to swallow (epiglottitis / PTA)", "Stridor with throat symptoms", "Trismus", "Uvular deviation", "Muffled voice", "Neck swelling + fever (deep neck space infection)", "Immunocompromised patient", "Suspected epiglottitis — DO NOT examine throat"]
+  },
+  {
+    id: 19,
+    title: "Red/Brown Urine",
+    tags: ["Nephrology/Urology", "Important", "Variable Urgency"],
+    history: {
+      "Urine Characteristics": [
+        "Colour: pink, red, cola/tea-coloured, brown",
+        "Onset and duration",
+        "Painful vs. painless haematuria",
+        "Amount: streaks vs. grossly bloody",
+        "At beginning, end, or throughout stream",
+        "Passage of clots"
+      ],
+      "Associated Symptoms": [
+        "Dysuria, frequency, urgency (UTI)",
+        "Flank / loin pain (renal calculus, pyelonephritis)",
+        "Oedema (nephrotic/nephritic)",
+        "Hypertension (glomerulonephritis)",
+        "Recent sore throat or impetigo (PSGN)",
+        "Rash, joint pains (HSP/IgA nephropathy, lupus)",
+        "Fever (infection)"
+      ],
+      "Recent History": [
+        "Preceding streptococcal infection (1–3 weeks: PSGN)",
+        "Recent strenuous exercise (myoglobinuria, exercise-induced haematuria)",
+        "Trauma to flank or abdomen",
+        "Recent medications: rifampicin (orange), nitrofurantoin, phenytoin",
+        "Certain foods: beetroot, blackcurrant (mimics haematuria)"
+      ],
+      "Past Medical & Family History": [
+        "Family history of haematuria, deafness (Alport syndrome)",
+        "Polycystic kidney disease",
+        "Coagulopathy / bleeding disorder",
+        "Sickle cell disease (renal papillary necrosis)",
+        "Wilms tumour (painless haematuria in child <5y)"
+      ]
+    },
+    questions: [
+      { q: "Can you describe the colour — red, pink, or dark like cola or tea?", r: "Red/pink = lower urinary tract; cola/tea-brown = glomerular haematuria (RBC casts, dysmorphic RBCs)" },
+      { q: "Is it painful when urinating?", r: "Painful = UTI, urolithiasis; Painless = glomerulonephritis, Wilms tumour, thin basement membrane disease" },
+      { q: "Did the child have a throat infection or skin sores 1–3 weeks ago?", r: "Classic history of PSGN: strep infection 1–3 weeks before nephritic syndrome" },
+      { q: "Has anyone noticed swelling of the face or legs?", r: "Oedema + haematuria + hypertension = nephritic syndrome (PSGN, IgA nephropathy)" },
+      { q: "Did the child eat beetroot, blackberries, or take any medicines?", r: "Beetroot causes pink/red urine; rifampicin = orange urine — pseudohaematuria" },
+      { q: "Any family members with kidney problems, hearing loss, or blood in their urine?", r: "Alport syndrome: X-linked; haematuria + sensorineural hearing loss + renal failure in males" },
+      { q: "Any pain in the side, back, or groin?", r: "Colicky flank pain + haematuria = urolithiasis (renal stone)" },
+      { q: "Is the child less than 5 years old with a painless abdominal mass?", r: "Wilms tumour (nephroblastoma): painless haematuria + abdominal mass in child <5y" }
+    ],
+    differentials: [
+      {
+        name: "Post-Streptococcal Glomerulonephritis (PSGN)",
+        urgency: "MED",
+        features: ["Cola-coloured urine", "Oedema (periorbital, generalised)", "Hypertension", "1–3 weeks post strep throat or impetigo"],
+        workup: ["Urinalysis: RBC casts, proteinuria", "Complement C3 low (C4 normal)", "ASOT / anti-DNAase B elevated", "Renal function, CBC"],
+        distinguishing: ["Low C3", "Post-streptococcal latency", "Resolves spontaneously in most cases"]
+      },
+      {
+        name: "UTI with Haematuria",
+        urgency: "MED",
+        features: ["Dysuria, frequency, urgency", "Suprapubic pain", "Fever if upper UTI", "Pink/red urine"],
+        workup: ["Urinalysis: nitrites, leukocyte esterase, WBC/RBC", "Urine culture", "Renal USS if first febrile UTI"],
+        distinguishing: ["Dysuria + frequency prominent", "No hypertension or oedema", "Responds to antibiotics"]
+      },
+      {
+        name: "IgA Nephropathy",
+        urgency: "MED",
+        features: ["Episodes of gross haematuria with URTI (concurrent)", "Persistent microscopic haematuria between episodes", "Normal C3, mild proteinuria"],
+        workup: ["Urinalysis: RBC, RBC casts", "Renal biopsy: IgA deposits (gold standard)", "Normal complement", "Serum IgA levels elevated in some"],
+        distinguishing: ["Haematuria concurrent with URTI (not 1–3 weeks after)", "Normal complement", "Recurrent episodes"]
+      }
+    ],
+    redFlags: ["Haematuria + hypertension + oedema (nephritic syndrome)", "Painless haematuria in child <5y (Wilms tumour)", "Rapidly deteriorating renal function", "Haematuria + deafness (Alport syndrome)", "Haematuria + abdominal mass", "Gross haematuria with clots", "Haematuria following trauma"]
+  },
+  {
+    id: 20,
+    title: "Dysuria",
+    tags: ["Urology/Nephrology", "Common", "Variable Urgency"],
+    history: {
+      "Urinary Symptoms": [
+        "Pain: burning, stinging, suprapubic",
+        "Frequency: more often than usual",
+        "Urgency: cannot hold urine",
+        "Haematuria: blood at beginning, end, or throughout",
+        "Voiding pattern: hesitancy, weak stream",
+        "Nocturia, enuresis (new onset)"
+      ],
+      "Associated Symptoms": [
+        "Fever, rigors, back / flank pain (upper UTI / pyelonephritis)",
+        "Nausea, vomiting",
+        "Abdominal pain, suprapubic pain",
+        "Discharge from urethra or vagina",
+        "Rash or skin lesion (vulvovaginitis, STI in adolescents)",
+        "Poor feeding (infants)"
+      ],
+      "Risk Factors": [
+        "Female sex (short urethra, more prone to UTI)",
+        "Uncircumcised male (10x more UTI in infancy)",
+        "Vesicoureteral reflux history",
+        "Anatomical urinary tract anomaly",
+        "Constipation (chronic: impairs bladder emptying)",
+        "Poor hygiene / bubble baths / wet swimwear"
+      ],
+      "Sexual History (Adolescents)": [
+        "Sexual activity (confidential history)",
+        "Number of partners",
+        "Contraception use",
+        "Previous STIs",
+        "Discharge character and timing"
+      ]
+    },
+    questions: [
+      { q: "Is there burning or pain when urinating?", r: "Dysuria + frequency + urgency = classic lower UTI (cystitis)" },
+      { q: "Does the child also have back or side pain, or a fever?", r: "Flank pain + fever + dysuria = upper UTI (pyelonephritis) — systemic treatment needed" },
+      { q: "Is there blood in the urine?", r: "Haematuria + dysuria: UTI vs. urolithiasis vs. trauma" },
+      { q: "Has the child been constipated?", r: "Constipation is a major, often overlooked risk factor for recurrent UTI in children" },
+      { q: "Any discharge or itching in the genital area?", r: "Vulvovaginitis in girls: external dysuria, discharge — urine itself may be normal" },
+      { q: "Has the child had UTIs before, and how often?", r: "Recurrent UTIs in children warrant investigation for VUR or anatomical abnormality" },
+      { q: "For adolescents: are you sexually active?", r: "STIs (chlamydia, gonorrhoea) present as dysuria / discharge in sexually active adolescents" },
+      { q: "Is the child having difficulty starting the stream or very weak flow?", r: "Obstructive symptoms: posterior urethral valves (male infant), urethral stricture" }
+    ],
+    differentials: [
+      {
+        name: "Urinary Tract Infection (Cystitis)",
+        urgency: "MED",
+        features: ["Dysuria + frequency + urgency", "Suprapubic pain", "Afebrile or low-grade fever", "No flank pain"],
+        workup: ["Urinalysis: LE, nitrites, WBC", "MSU/CSU culture", "Renal USS only if first febrile UTI"],
+        distinguishing: ["Localised to bladder", "Afebrile or low-grade fever only", "E. coli most common pathogen (80%)"]
+      },
+      {
+        name: "Vulvovaginitis",
+        urgency: "LOW",
+        features: ["Preschool girls", "External genital soreness", "Discharge, erythema", "Poor perineal hygiene", "Urine itself usually normal"],
+        workup: ["Clinical examination", "Genital swab if discharge present", "Urinalysis to exclude concurrent UTI"],
+        distinguishing: ["Pain with urine contacting external genitalia", "Discharge / erythema on exam", "Normal urinalysis"]
+      },
+      {
+        name: "Pyelonephritis",
+        urgency: "HIGH",
+        features: ["High fever (>38.5°C)", "Flank / loin pain and tenderness", "Nausea / vomiting", "Systemically unwell"],
+        workup: ["Urinalysis + urine culture", "CBC, CRP", "Renal and bladder ultrasound", "DMSA scan for renal scarring (6 weeks post)"],
+        distinguishing: ["Fever + flank pain + systemic illness", "Costovertebral angle tenderness", "Requires IV antibiotics if <3m or unable to tolerate oral"]
+      }
+    ],
+    redFlags: ["Fever + flank pain (pyelonephritis)", "Infant <3 months with dysuria/fever", "Obstructive urinary symptoms (PUV in male)", "Recurrent UTIs (>2 in females, >1 in males)", "Urinary stream abnormality", "Haematuria + dysuria + no UTI (urolithiasis)", "Adolescent with discharge (STI)"]
+  },
+  {
+    id: 21,
+    title: "Enuresis",
+    tags: ["Urology/Behaviour", "Common", "Chronic"],
+    history: {
+      "Enuresis Pattern": [
+        "Nocturnal only vs. diurnal (daytime) vs. both",
+        "Primary (never dry) vs. secondary (dry >6m then relapse)",
+        "Frequency: every night vs. occasional",
+        "Timing: first half vs. second half of night",
+        "Wetting episode volume: large (deep sleep) vs. small (OAB)"
+      ],
+      "Daytime Symptoms": [
+        "Daytime urgency, frequency, incontinence",
+        "Postponement behaviour (holding posture, squatting)",
+        "Weak or interrupted urinary stream",
+        "Voiding posture: squatting (VUR), straining (obstruction)",
+        "Constipation (major co-morbidity)",
+        "Recurrent UTIs"
+      ],
+      "Sleep History": [
+        "Depth of sleep (very hard to wake)",
+        "Snoring, witnessed apnoeas (OSA related to enuresis)",
+        "Sleeping arrangement (bed-sharing affects)",
+        "Does child wake to void?"
+      ],
+      "Psychosocial History": [
+        "Secondary enuresis: any stressful event (sibling, school change, abuse)",
+        "Effect on child and family: embarrassment, school trips",
+        "Previous treatments tried",
+        "Family history of enuresis (70% concordance)",
+        "Child's motivation and awareness"
+      ]
+    },
+    questions: [
+      { q: "Has the child ever been fully dry at night for 6 months or more?", r: "Primary (never dry) vs. secondary (was dry then relapsed) — secondary needs urgent investigation for trigger" },
+      { q: "Is there also wetting during the day?", r: "Daytime wetting + nocturnal = overactive bladder or bladder dysfunction — different management" },
+      { q: "Is the child constipated?", r: "Constipation is the #1 treatable cause of enuresis — full rectum compresses bladder" },
+      { q: "Did anything stressful happen when the wetting started (secondary)?", r: "New sibling, divorce, school change, abuse → secondary enuresis from psychosocial stress" },
+      { q: "Does anyone else in the family wet the bed?", r: "70% concordance if both parents; 40% if one parent — strong genetic component" },
+      { q: "Does the child snore or stop breathing during sleep?", r: "OSA associated with enuresis — nocturnal hypoxia causes ANP secretion, natriuresis" },
+      { q: "Does the child wake up when wet, or sleep through it?", r: "Arousal failure (deep sleeper) is a key mechanism — alarm therapy targets this" },
+      { q: "Has the child had any increased thirst or urination?", r: "Polyuria + polydipsia + nocturnal enuresis = diabetes mellitus / diabetes insipidus" }
+    ],
+    differentials: [
+      {
+        name: "Primary Nocturnal Enuresis",
+        urgency: "LOW",
+        features: ["Age >5 years", "Never consistently dry at night", "No daytime symptoms", "Deep sleeper", "Family history"],
+        workup: ["Urinalysis (exclude UTI, diabetes)", "Bladder diary", "No imaging needed in simple cases"],
+        distinguishing: ["Isolated nocturnal", "Normal daytime voiding", "Positive family history", "Deep sleeper", "Responds to bedwetting alarm and/or desmopressin"]
+      },
+      {
+        name: "Overactive Bladder (Urge Incontinence)",
+        urgency: "LOW",
+        features: ["Daytime + nocturnal wetting", "Urgency, frequency", "Holding postures (squatting)", "Small volume voids"],
+        workup: ["Bladder diary", "Urinalysis + culture", "Uroflowmetry", "USS post-void residual"],
+        distinguishing: ["Daytime symptoms", "Urgency is hallmark", "Small volume accidents", "Responds to bladder training + anticholinergics"]
+      },
+      {
+        name: "Diabetes Mellitus (New Onset)",
+        urgency: "HIGH",
+        features: ["Secondary enuresis", "Polyuria, polydipsia", "Weight loss", "Nocturia", "Fatigue"],
+        workup: ["Random blood glucose >11.1mmol/L", "Fasting glucose >7mmol/L", "HbA1c", "Urinalysis: glucosuria"],
+        distinguishing: ["Polyuria + polydipsia (4 Ps)", "Weight loss", "Ketoacidosis if delayed diagnosis", "New onset wetting in previously dry child"]
+      }
+    ],
+    redFlags: ["Secondary enuresis (was dry, now wetting)", "Daytime wetting in child >4 years", "Polyuria + polydipsia (diabetes)", "UTI symptoms alongside enuresis", "Abnormal urinary stream (structural)", "Neurological signs (spinal anomaly)", "Signs of abuse (secondary enuresis trigger)"]
+  },
+  {
+    id: 22,
+    title: "Constipation",
+    tags: ["GI", "Very Common", "Usually Benign"],
+    history: {
+      "Bowel Pattern": [
+        "Frequency: <3 stools/week (Rome IV criteria)",
+        "Consistency: hard, pellet-like, lumpy (Bristol Stool Scale 1–2)",
+        "Straining, pain on defecation",
+        "Large calibre stools that block toilet",
+        "Withholding behaviour",
+        "Duration: acute vs. chronic (>2 months)"
+      ],
+      "Associated Symptoms": [
+        "Soiling / overflow incontinence (encopresis — liquid stool leaks around impaction)",
+        "Abdominal pain, distension",
+        "Poor appetite",
+        "Blood on toilet paper / surface of stool (anal fissure)",
+        "Rectal bleeding",
+        "Urinary symptoms: dysuria, enuresis (due to rectal impaction)"
+      ],
+      "Dietary & Lifestyle History": [
+        "Fluid intake: adequate water/milk",
+        "Dietary fibre: fruit, vegetables, whole grains",
+        "Excessive dairy (constipating effect)",
+        "Toilet training history and environment",
+        "School toilet access / reluctance to use school toilet",
+        "Pain-fear cycle: withholds due to pain → worse"
+      ],
+      "Red Flag History": [
+        "Constipation from day 1 of life (Hirschsprung disease)",
+        "Delayed passage of meconium >48h after birth",
+        "Ribbon-like stools (Hirschsprung / anorectal malformation)",
+        "Failure to thrive",
+        "Abdominal distension in neonate",
+        "Neurological symptoms (spinal cause)"
+      ]
+    },
+    questions: [
+      { q: "When did this start, and did the baby pass the first meconium within 48 hours of birth?", r: "Delayed meconium >48h = Hirschsprung disease until proven otherwise (absent ganglion cells)" },
+      { q: "Is there soiling in the underwear?", r: "Soiling/encopresis = overflow incontinence from faecal impaction — common, often misunderstood as behavioural" },
+      { q: "Does the child hold back when they feel the urge (withholding)?", r: "Pain-avoidance withholding: vicious cycle — harder stools → more pain → more withholding" },
+      { q: "How much water is the child drinking, and are they eating fruits and vegetables?", r: "Inadequate fluid and fibre intake is the most common modifiable cause" },
+      { q: "Any blood on the toilet paper or on the surface of the stool?", r: "Surface blood streaking = anal fissure (from hard stool) — confirm on examination" },
+      { q: "Is there any weakness or abnormal sensation in the legs, or wetting themselves?", r: "Neurological signs + constipation = spinal cord anomaly (tethered cord, sacral agenesis)" },
+      { q: "Was the constipation there from very early in life or did it start later?", r: "From birth: Hirschsprung, hypothyroidism, anatomical; acquired: functional (most common)" },
+      { q: "Does the belly look swollen even when not constipated?", r: "Persistent abdominal distension + constipation from birth = Hirschsprung disease" }
+    ],
+    differentials: [
+      {
+        name: "Functional Constipation",
+        urgency: "LOW",
+        features: ["Most common cause (>90%)", "Onset >2 weeks after birth", "No red flags", "Withholding behaviour", "Responds to laxatives"],
+        workup: ["Clinical diagnosis (Rome IV criteria)", "Abdominal X-ray only if impaction unclear", "No need for biopsy if no red flags"],
+        distinguishing: ["Acquired onset", "Responds to PEG/lactulose + dietary change", "No failure to thrive or systemic illness"]
+      },
+      {
+        name: "Hirschsprung Disease",
+        urgency: "HIGH",
+        features: ["Neonatal onset", "Delayed meconium >48h", "Abdominal distension", "Failure to thrive", "Ribbon stools"],
+        workup: ["Contrast enema: transition zone", "Anorectal manometry: absent rectoanal inhibitory reflex", "Rectal biopsy: absent ganglion cells (gold standard)"],
+        distinguishing: ["From birth", "Delayed meconium", "Empty rectum on examination", "Enterocolitis risk"]
+      },
+      {
+        name: "Hypothyroidism",
+        urgency: "MED",
+        features: ["Constipation + lethargy + weight gain", "Cold intolerance, dry skin", "Bradycardia, goitre", "Slow growth", "Delayed reflexes"],
+        workup: ["TSH (elevated)", "Free T4 (low)", "Thyroid antibodies (if Hashimoto's)", "Bone age X-ray"],
+        distinguishing: ["Systemic features of hypothyroidism", "Bradycardia", "TSH elevated", "Goitre may be present"]
+      }
+    ],
+    redFlags: ["Delayed meconium >48h (Hirschsprung)", "Constipation from day 1 of life", "Ribbon-like stools", "Failure to thrive", "Abdominal distension in neonate", "Neurological signs (spinal)", "Enterocolitis (fever + explosive diarrhoea + distension in Hirschsprung)", "Blood in stool beyond surface streaking"]
+  },
+  {
+    id: 23,
+    title: "Lethargy",
+    tags: ["General", "High Priority", "Wide Differential"],
+    history: {
+      "Lethargy Characterisation": [
+        "True lethargy vs. fatigue vs. normal tiredness",
+        "Onset: acute vs. gradual",
+        "Degree: decreased activity vs. difficult to rouse vs. unresponsive",
+        "Continuous vs. episodic",
+        "Baseline activity level and change from normal",
+        "Age of child (narrows differential significantly)"
+      ],
+      "Associated Symptoms": [
+        "Fever (infection / inflammatory)",
+        "Vomiting / diarrhea (dehydration, metabolic)",
+        "Poor feeding (infant)",
+        "Jaundice (hepatic / metabolic)",
+        "Weight loss, pallor",
+        "Seizures (metabolic / CNS)",
+        "Rash (meningococcal, viral)",
+        "Polyuria / polydipsia (DKA)"
+      ],
+      "Exposures & Events": [
+        "Drug ingestion (accidental poisoning in toddlers)",
+        "Head trauma (intracranial injury)",
+        "Recent illness or infection",
+        "Environmental: CO poisoning (whole family ill)",
+        "Toxin exposure: alcohol, medications",
+        "Travel history (meningitis, malaria)"
+      ],
+      "Past Medical History": [
+        "Metabolic disease or inborn error of metabolism",
+        "Diabetes mellitus",
+        "Cardiac / respiratory disease",
+        "Anaemia (chronic fatigue, acute decompensation)",
+        "Thyroid disease",
+        "Malignancy",
+        "Mental health: depression in adolescents"
+      ]
+    },
+    questions: [
+      { q: "Can the child be woken and do they respond normally to you?", r: "Quantify consciousness: interactive vs. drowsy vs. difficult to rouse vs. comatose" },
+      { q: "Is there a fever?", r: "Fever + lethargy = infection (sepsis, meningitis, encephalitis) — most critical to assess" },
+      { q: "Has the child vomited and how much fluid have they taken in?", r: "Dehydration from gastroenteritis can cause lethargy — assess hydration urgently" },
+      { q: "Has the child been urinating a lot and drinking excessively?", r: "Polyuria + polydipsia + lethargy = DKA (Type 1 DM) — check glucose immediately" },
+      { q: "Is it possible the child got into medicines, cleaning products, or alcohol?", r: "Accidental poisoning: especially toddlers 1–3y; common agents: opioids, benzodiazepines, TCA, iron" },
+      { q: "Has there been any head injury, fall, or could the child have been shaken?", r: "Head trauma / non-accidental injury (shaken baby): intracranial haemorrhage → lethargy / coma" },
+      { q: "Are other family members also unwell?", r: "Whole family lethargic = CO poisoning (odourless, colourless) — check environment" },
+      { q: "Has the child been sad, withdrawn, or having school difficulties?", r: "Adolescent lethargy: depression, anxiety, substance use — screen with PHQ-A" }
+    ],
+    differentials: [
+      {
+        name: "Sepsis / Serious Bacterial Infection",
+        urgency: "HIGH",
+        features: ["Fever + altered mental status", "Tachycardia, tachypnoea", "Poor perfusion: prolonged cap refill", "Source may not be apparent"],
+        workup: ["Blood cultures", "CBC, CRP, procalcitonin", "Lactate", "Urine culture", "LP if meningitis suspected", "Broad-spectrum IV antibiotics IMMEDIATELY"],
+        distinguishing: ["Haemodynamic instability", "No clear benign cause", "Toxic appearance", "Paediatric early warning score elevated"]
+      },
+      {
+        name: "Diabetic Ketoacidosis (DKA)",
+        urgency: "HIGH",
+        features: ["Polyuria, polydipsia preceding lethargy", "Vomiting, abdominal pain", "Kussmaul breathing", "Fruity/acetone breath", "Dehydration"],
+        workup: ["Blood glucose >11mmol/L", "Blood gas: metabolic acidosis (pH <7.3, HCO₃ <15)", "Serum ketones", "Electrolytes: Na, K"],
+        distinguishing: ["DKA triad: hyperglycaemia + ketonaemia + acidosis", "Kussmaul breathing (deep sighing)", "May be new diagnosis of T1DM"]
+      },
+      {
+        name: "Intracranial Pathology (Haemorrhage / Mass)",
+        urgency: "HIGH",
+        features: ["Progressive or acute onset lethargy", "Headache, vomiting", "Focal neurological signs", "Seizures", "History of trauma (or lack of — NAI)"],
+        workup: ["CT brain (emergency if acute)", "MRI brain (subacute/chronic)", "Ophthalmology: fundoscopy (papilloedema, retinal haemorrhages)", "Coagulation studies"],
+        distinguishing: ["Neurological signs or seizures", "Retinal haemorrhages (NAI)", "Papilloedema on fundoscopy", "Focal deficit or asymmetric pupils"]
+      }
+    ],
+    redFlags: ["Unable to rouse or reduced GCS", "Fever + altered consciousness + rash", "Signs of raised ICP (bradycardia + hypertension + irregular breathing = Cushing's triad)", "Suspected poisoning", "Head trauma", "DKA signs (Kussmaul breathing + glucose)", "Purpuric rash + lethargy", "Asymmetric pupils"]
+  }
+];
+
+// Build navigation
+const navList = document.getElementById('navList');
+const cards = document.getElementById('cards');
+const welcome = document.getElementById('welcome');
+
+DATA.forEach((item, idx) => {
+  // Nav item
+  const nav = document.createElement('div');
+  nav.className = 'nav-item';
+  nav.dataset.id = item.id;
+  nav.innerHTML = `<span class="nav-num">${String(item.id).padStart(2,'0')}</span><span>${item.title}</span>`;
+  nav.addEventListener('click', () => showPresentation(item.id));
+  navList.appendChild(nav);
+
+  // Card
+  const card = document.createElement('div');
+  card.className = 'presentation';
+  card.id = `pres-${item.id}`;
+
+  const urgencyClass = (u) => u === 'HIGH' ? 'urgency-high' : u === 'MED' ? 'urgency-med' : 'urgency-low';
+
+  // Build history sections
+  let histHTML = '<div class="history-grid">';
+  for (const [key, items] of Object.entries(item.history)) {
+    histHTML += `<div class="hist-card"><div class="hist-card-title">${key}</div><ul class="hist-list">`;
+    items.forEach(i => { histHTML += `<li>${i}</li>`; });
+    histHTML += '</ul></div>';
+  }
+  histHTML += '</div>';
+
+  // Build questions
+  let qHTML = '<div class="q-list">';
+  item.questions.forEach((q, i) => {
+    qHTML += `<div class="q-item"><div class="q-bullet">${i+1}</div><div><div class="q-text">${q.q}</div><div class="q-rationale">↳ ${q.r}</div></div></div>`;
+  });
+  qHTML += '</div>';
+
+  // Build differentials
+  let dHTML = '<div class="diff-list">';
+  item.differentials.forEach((d, i) => {
+    dHTML += `
+      <div class="diff-card">
+        <div class="diff-header">
+          <div class="diff-rank r${i+1}">${i+1}</div>
+          <div class="diff-name">${d.name}</div>
+          <div class="diff-urgency ${urgencyClass(d.urgency)}">${d.urgency}</div>
+        </div>
+        <div class="diff-body">
+          <div class="diff-col"><div class="diff-col-title">Key Features</div><ul>${d.features.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+          <div class="diff-col"><div class="diff-col-title">Workup</div><ul>${d.workup.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+          <div class="diff-col"><div class="diff-col-title">Distinguishing Points</div><ul>${d.distinguishing.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        </div>
+      </div>`;
+  });
+  dHTML += '</div>';
+
+  // Red flags
+  const rfHTML = `
+    <div class="red-flags">
+      <div class="red-flag-title">⚠ Red Flags — Escalate Urgently</div>
+      <div class="red-flag-grid">
+        ${item.redFlags.map(r => `<div class="red-flag-item">${r}</div>`).join('')}
+      </div>
+    </div>`;
+
+  card.innerHTML = `
+    <div class="pres-header">
+      <div class="pres-num">Presentation ${String(item.id).padStart(2,'0')} of 23</div>
+      <div class="pres-title">${item.title}</div>
+      <div class="pres-tags">${item.tags.map(t => `<span class="tag tag-blue">${t}</span>`).join('')}</div>
+    </div>
+
+    <div class="section" id="s-hist-${item.id}">
+      <div class="section-header" onclick="toggleSection('s-hist-${item.id}')">
+        <div class="section-icon icon-blue">📋</div>
+        <div>
+          <div class="section-title">History Taking Framework</div>
+          <div class="section-subtitle">Systematic history domains</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="section-body">${histHTML}</div>
+    </div>
+
+    <div class="section" id="s-q-${item.id}">
+      <div class="section-header" onclick="toggleSection('s-q-${item.id}')">
+        <div class="section-icon icon-cyan">💬</div>
+        <div>
+          <div class="section-title">Key Clinical Questions</div>
+          <div class="section-subtitle">What to ask and why</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="section-body">${qHTML}</div>
+    </div>
+
+    <div class="section" id="s-d-${item.id}">
+      <div class="section-header" onclick="toggleSection('s-d-${item.id}')">
+        <div class="section-icon icon-amber">⚖</div>
+        <div>
+          <div class="section-title">Top 3 Differentials</div>
+          <div class="section-subtitle">Features, workup & distinguishing points</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="section-body">${dHTML}</div>
+    </div>
+
+    <div class="section" id="s-rf-${item.id}">
+      <div class="section-header" onclick="toggleSection('s-rf-${item.id}')">
+        <div class="section-icon icon-red">🚨</div>
+        <div>
+          <div class="section-title">Red Flags</div>
+          <div class="section-subtitle">Urgent indicators requiring escalation</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="section-body">${rfHTML}</div>
+    </div>
+
+    <div class="sources">
+      <span class="source-label">Sources</span>
+      <span class="source-badge">Nelson's Essentials of Pediatrics</span>
+      <span class="source-badge">UpToDate</span>
+      <span class="source-badge">AMBOSS</span>
+      <span class="source-badge">Peer-reviewed Journals</span>
+    </div>
+  `;
+  cards.appendChild(card);
+});
+
+let activeId = null;
+
+function showPresentation(id) {
+  welcome.style.display = 'none';
+  document.querySelectorAll('.presentation').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById(`pres-${id}`).classList.add('active');
+  document.querySelector(`.nav-item[data-id="${id}"]`).classList.add('active');
+  activeId = id;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleSection(id) {
+  const section = document.getElementById(id);
+  section.classList.toggle('collapsed');
+}
+
+// Search
+const searchInput = document.getElementById('search');
+const noResults = document.getElementById('noResults');
+const countBadge = document.getElementById('countBadge');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  let count = 0;
+  document.querySelectorAll('.nav-item').forEach(nav => {
+    const id = parseInt(nav.dataset.id);
+    const item = DATA.find(d => d.id === id);
+    const match = !q || item.title.toLowerCase().includes(q) || item.tags.some(t => t.toLowerCase().includes(q));
+    nav.classList.toggle('hidden', !match);
+    if (match) count++;
+  });
+  noResults.classList.toggle('visible', count === 0);
+  countBadge.textContent = q ? `${count} result${count !== 1 ? 's' : ''}` : '23 presentations';
+});
+</script>
+</body>
+</html>
